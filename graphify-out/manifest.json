@@ -1,0 +1,464 @@
+{
+  ".claude/settings.json": {
+    "mtime": 1796248497.4344535,
+    "seen": 1796248510.3633385,
+    "ast_hash": "98b142d700ccbe82854810b20c28e4f8",
+    "semantic_hash": ""
+  },
+  ".github/workflows/ios-ipa.yml": {
+    "mtime": 1795371321.2244086,
+    "seen": 1796248510.3633385,
+    "ast_hash": "f2db222be56723febb80f46a670befb6",
+    "semantic_hash": ""
+  },
+  ".github/workflows/ios-simulator.yml": {
+    "mtime": 1795371321.2244086,
+    "seen": 1796248510.3633385,
+    "ast_hash": "da3aba3401a46a15023556fbd026f017",
+    "semantic_hash": ""
+  },
+  ".github/workflows/ios-testflight.yml": {
+    "mtime": 1795371321.225409,
+    "seen": 1796248510.3633385,
+    "ast_hash": "eef6eafc99ac88859f2577b91176c216",
+    "semantic_hash": ""
+  },
+  ".github/workflows/osm-database.yml": {
+    "mtime": 1795025886.996317,
+    "seen": 1796248510.3633385,
+    "ast_hash": "d283fcb9e05ba918b007e6057f9a6819",
+    "semantic_hash": ""
+  },
+  ".github/workflows/play-bundle.yml": {
+    "mtime": 1795025886.996317,
+    "seen": 1796248510.3633385,
+    "ast_hash": "63f4ff066d1226b4f5f66e872b6e5a1c",
+    "semantic_hash": ""
+  },
+  ".github/workflows/publish-apk.yml": {
+    "mtime": 1795025886.996317,
+    "seen": 1796248510.3633385,
+    "ast_hash": "e9953ae39bbfc285279e84dacee9addb",
+    "semantic_hash": ""
+  },
+  ".github/workflows/release-speed-v1.yml": {
+    "mtime": 1795050920.67854,
+    "seen": 1796248510.3633385,
+    "ast_hash": "83172ee18de3a3aec87a57c88c89d3b7",
+    "semantic_hash": ""
+  },
+  ".github/workflows/speed-alert-apk.yml": {
+    "mtime": 1795050920.67854,
+    "seen": 1796248510.3633385,
+    "ast_hash": "2669a55f509691dde8473517044ab143",
+    "semantic_hash": ""
+  },
+  ".github/workflows/test-release-signing.yml": {
+    "mtime": 1795025886.998316,
+    "seen": 1796248510.3633385,
+    "ast_hash": "a9dc781eef2a89530721638be8f53219",
+    "semantic_hash": ""
+  },
+  "app/build.gradle.kts": {
+    "mtime": 1795050920.6795406,
+    "seen": 1796248510.3633385,
+    "ast_hash": "82447c722ad600cf75f4690acedc8642",
+    "semantic_hash": ""
+  },
+  "app/src/github/java/com/pt2vhf/speedalert/StoreUpdates.kt": {
+    "mtime": 1795025887.0013177,
+    "seen": 1796248510.3633385,
+    "ast_hash": "3ba345127b45d64e48cc0fbbf348d546",
+    "semantic_hash": ""
+  },
+  "app/src/github/java/com/pt2vhf/speedalert/UpdateManager.kt": {
+    "mtime": 1795025887.0023172,
+    "seen": 1796248510.3633385,
+    "ast_hash": "a2711849635c2d5d612870812241fdc9",
+    "semantic_hash": ""
+  },
+  "app/src/github/java/com/pt2vhf/speedalert/UpdateScheduler.kt": {
+    "mtime": 1795025887.0023172,
+    "seen": 1796248510.3633385,
+    "ast_hash": "6711997c54433961485c3cb1ae67b2dd",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/pt2vhf/speedalert/AlarmAudio.kt": {
+    "mtime": 1795050920.6805413,
+    "seen": 1796248510.3633385,
+    "ast_hash": "f597811daefc35ba5f00c2aee352d610",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/pt2vhf/speedalert/AppConfig.kt": {
+    "mtime": 1795050920.681541,
+    "seen": 1796248510.3633385,
+    "ast_hash": "d23b934321ec9099c56d50249f40bb04",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/pt2vhf/speedalert/EdgeToEdge.kt": {
+    "mtime": 1795025887.0063167,
+    "seen": 1796248510.3633385,
+    "ast_hash": "5565e8d10358607b90a0ab80b4882f1c",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/pt2vhf/speedalert/MainActivity.kt": {
+    "mtime": 1795051234.9317622,
+    "seen": 1796248510.3633385,
+    "ast_hash": "016ce1bb3085732154be66911350e309",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/pt2vhf/speedalert/MonitorService.kt": {
+    "mtime": 1795050920.6835415,
+    "seen": 1796248510.3633385,
+    "ast_hash": "d2972e80bbe7f06ea1071f78afd3f6ec",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/pt2vhf/speedalert/OnlineTiles.kt": {
+    "mtime": 1795050920.6835415,
+    "seen": 1796248510.3633385,
+    "ast_hash": "2af2b3c96bcad55a951c9713243ac4d9",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/pt2vhf/speedalert/OsmTags.kt": {
+    "mtime": 1795050920.6845396,
+    "seen": 1796248510.3633385,
+    "ast_hash": "189e793d3c9e4a6352d92e9710bd0b18",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/pt2vhf/speedalert/Reports.kt": {
+    "mtime": 1795050920.6855402,
+    "seen": 1796248510.3633385,
+    "ast_hash": "8646787cdbf8919a55c09af76121d0ee",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/pt2vhf/speedalert/ReportsActivity.kt": {
+    "mtime": 1795050920.6855402,
+    "seen": 1796248510.3633385,
+    "ast_hash": "f406c66d44cca6c0c94c73e63c918ee1",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/pt2vhf/speedalert/Roads.kt": {
+    "mtime": 1795050920.6867409,
+    "seen": 1796248510.3633385,
+    "ast_hash": "d8c914e03fe1e1440f92602d83f51823",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/pt2vhf/speedalert/SettingsActivity.kt": {
+    "mtime": 1795050920.6867409,
+    "seen": 1796248510.3633385,
+    "ast_hash": "2700d0ed638d99795ff63c7bd7274420",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/pt2vhf/speedalert/SettingsBackup.kt": {
+    "mtime": 1795050920.6883576,
+    "seen": 1796248510.3633385,
+    "ast_hash": "c1b1306bd0d9642a242916ae2fc6ca38",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/pt2vhf/speedalert/SplashActivity.kt": {
+    "mtime": 1795025887.0093203,
+    "seen": 1796248510.3633385,
+    "ast_hash": "93daea5df164475294db1e46d2fda4d5",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/pt2vhf/speedalert/StartupDisclaimer.kt": {
+    "mtime": 1795050920.6893713,
+    "seen": 1796248510.3633385,
+    "ast_hash": "7b7d27632e088c49b297e38733dfc609",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/pt2vhf/speedalert/TileStore.kt": {
+    "mtime": 1795050920.6893713,
+    "seen": 1796248510.3633385,
+    "ast_hash": "ff12e7084a2e8653f13ef7c65b8705ab",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/pt2vhf/speedalert/VisualComponents.kt": {
+    "mtime": 1795025887.010317,
+    "seen": 1796248510.3633385,
+    "ast_hash": "5ac78b57c6e73d5cf94001c7d43de241",
+    "semantic_hash": ""
+  },
+  "app/src/play/java/com/pt2vhf/speedalert/StoreUpdates.kt": {
+    "mtime": 1795025887.0133164,
+    "seen": 1796248510.3633385,
+    "ast_hash": "20263fc77503cc3b111a7ff21c3a70a0",
+    "semantic_hash": ""
+  },
+  "app/src/play/java/com/pt2vhf/speedalert/Updates.kt": {
+    "mtime": 1795025887.0133164,
+    "seen": 1796248510.3633385,
+    "ast_hash": "bc2e905a5bbe226ebc76a43a34eaf0a2",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/com/pt2vhf/speedalert/OsmTagsTest.kt": {
+    "mtime": 1795050920.6923633,
+    "seen": 1796248510.3633385,
+    "ast_hash": "cf7f5a7ffe494787b31f4fa49b1a61dd",
+    "semantic_hash": ""
+  },
+  "build.gradle.kts": {
+    "mtime": 1795025887.0133164,
+    "seen": 1796248510.3633385,
+    "ast_hash": "a031ea99b4550dd6c038640d1060bccd",
+    "semantic_hash": ""
+  },
+  "data/tiles.json": {
+    "mtime": 1795025887.0143163,
+    "seen": 1796248510.3633385,
+    "ast_hash": "cd70c383c2831dd33d0188ecfe1962f4",
+    "semantic_hash": ""
+  },
+  "ios/SpeedAlertIOS/Resources/Assets.xcassets/AppIcon.appiconset/Contents.json": {
+    "mtime": 1795371321.2304068,
+    "seen": 1796248510.3633385,
+    "ast_hash": "80661ed7cf0bd7e385c50bfeb5c47f25",
+    "semantic_hash": ""
+  },
+  "ios/SpeedAlertIOS/Resources/Assets.xcassets/Contents.json": {
+    "mtime": 1795371321.2324076,
+    "seen": 1796248510.3633385,
+    "ast_hash": "788c7c19fd10833acb82f96c0eaaaf00",
+    "semantic_hash": ""
+  },
+  "ios/SpeedAlertIOS/Sources/AlarmEngine.swift": {
+    "mtime": 1795371321.2349234,
+    "seen": 1796248510.3633385,
+    "ast_hash": "35ecf31a5b75893537e80b7e4764f2d6",
+    "semantic_hash": ""
+  },
+  "ios/SpeedAlertIOS/Sources/OfflineRoads.swift": {
+    "mtime": 1795371321.2359276,
+    "seen": 1796248510.3633385,
+    "ast_hash": "91648c525504feb01241c97ff12742f4",
+    "semantic_hash": ""
+  },
+  "ios/SpeedAlertIOS/Sources/OnlineTiles.swift": {
+    "mtime": 1795371321.2369225,
+    "seen": 1796248510.3633385,
+    "ast_hash": "8cb20f918377c50756bf7b40790b284c",
+    "semantic_hash": ""
+  },
+  "ios/SpeedAlertIOS/Sources/OsmTags.swift": {
+    "mtime": 1795371321.2369225,
+    "seen": 1796248510.3633385,
+    "ast_hash": "a1ebf9eee43819e9f90a9bc3f17401f8",
+    "semantic_hash": ""
+  },
+  "ios/SpeedAlertIOS/Sources/SettingsScreen.swift": {
+    "mtime": 1795371321.237927,
+    "seen": 1796248510.3633385,
+    "ast_hash": "6ebfb9d5f27ce30ef451a66ad423db6a",
+    "semantic_hash": ""
+  },
+  "ios/SpeedAlertIOS/Sources/SpeedAlertApp.swift": {
+    "mtime": 1795371321.237927,
+    "seen": 1796248510.3633385,
+    "ast_hash": "f695e5e6da1a6cfacaed716443cd3738",
+    "semantic_hash": ""
+  },
+  "ios/SpeedAlertIOS/Sources/SpeedDashboard.swift": {
+    "mtime": 1795371321.238925,
+    "seen": 1796248510.3633385,
+    "ast_hash": "05b4509643066d1e919dfeaa7e751f25",
+    "semantic_hash": ""
+  },
+  "ios/SpeedAlertIOS/Sources/SpeedModel.swift": {
+    "mtime": 1795371321.238925,
+    "seen": 1796248510.3633385,
+    "ast_hash": "3a26f0c191d7ae59a157e4a11cb56b81",
+    "semantic_hash": ""
+  },
+  "ios/SpeedAlertIOS/Sources/SpeedPreferences.swift": {
+    "mtime": 1795371321.239925,
+    "seen": 1796248510.3633385,
+    "ast_hash": "a1a50759a6954b0e2be5a4ea5967c035",
+    "semantic_hash": ""
+  },
+  "ios/SpeedAlertIOS/Tests/OnlineTilesTests.swift": {
+    "mtime": 1795371321.239925,
+    "seen": 1796248510.3633385,
+    "ast_hash": "422f36c74ad14b710c1d142832fdf8aa",
+    "semantic_hash": ""
+  },
+  "ios/SpeedAlertIOS/Tests/OsmTagsTests.swift": {
+    "mtime": 1795371321.2409327,
+    "seen": 1796248510.3633385,
+    "ast_hash": "6a279d0ff7d24562bcac138353a8fea3",
+    "semantic_hash": ""
+  },
+  "ios/project.yml": {
+    "mtime": 1795371321.2419322,
+    "seen": 1796248510.3633385,
+    "ast_hash": "5b7a02ec5652a381ca395a5d488567dd",
+    "semantic_hash": ""
+  },
+  "ios/scripts/export_options.py": {
+    "mtime": 1795025887.0233166,
+    "seen": 1796248510.3633385,
+    "ast_hash": "1a7ae55048082011571821d652bc0f4e",
+    "semantic_hash": ""
+  },
+  "ios/scripts/make_app_icon.ps1": {
+    "mtime": 1795371321.2429335,
+    "seen": 1796248510.3633385,
+    "ast_hash": "ff57a6c768cd9a0eeef45f9eba660b15",
+    "semantic_hash": ""
+  },
+  "ios/scripts/prepare_offline.sh": {
+    "mtime": 1795025887.0233166,
+    "seen": 1796248510.3633385,
+    "ast_hash": "2eb9fb11ab0cc766acd04c6d37f74285",
+    "semantic_hash": ""
+  },
+  "ios/scripts/verify_profile.py": {
+    "mtime": 1795025887.0243168,
+    "seen": 1796248510.3633385,
+    "ast_hash": "51ca1af9c00fb31babf84ec43df1826d",
+    "semantic_hash": ""
+  },
+  "scripts/fetch_osm_extract.sh": {
+    "mtime": 1795025887.0253174,
+    "seen": 1796248510.3633385,
+    "ast_hash": "22205b5e229cdb755e4dea34159589f0",
+    "semantic_hash": ""
+  },
+  "scripts/restore_osm_db.sh": {
+    "mtime": 1795025887.0253174,
+    "seen": 1796248510.3633385,
+    "ast_hash": "7366fb988db5c0d7843e726c30818262",
+    "semantic_hash": ""
+  },
+  "scripts/setup_release_signing.ps1": {
+    "mtime": 1795025887.0263157,
+    "seen": 1796248510.3633385,
+    "ast_hash": "00491c47ca398aebdba724a1b0e5022c",
+    "semantic_hash": ""
+  },
+  "settings.gradle.kts": {
+    "mtime": 1795025887.0263157,
+    "seen": 1796248510.3633385,
+    "ast_hash": "0209e11408561ea8d12a495278f36158",
+    "semantic_hash": ""
+  },
+  "tools/build_osm_db.py": {
+    "mtime": 1795025887.027316,
+    "seen": 1796248510.3633385,
+    "ast_hash": "d687f473bab429aa29303de8406fe663",
+    "semantic_hash": ""
+  },
+  "tools/build_osm_v3.py": {
+    "mtime": 1795025887.027316,
+    "seen": 1796248510.3633385,
+    "ast_hash": "28be4d639d12a784b04b48dc7777a069",
+    "semantic_hash": ""
+  },
+  "tools/build_tiles.py": {
+    "mtime": 1795025887.028317,
+    "seen": 1796248510.3633385,
+    "ast_hash": "514aa387407c78f8cc9dad8db3dd4897",
+    "semantic_hash": ""
+  },
+  "tools/convert_offline_db.py": {
+    "mtime": 1795025887.028317,
+    "seen": 1796248510.3633385,
+    "ast_hash": "575e43094159597a3a18494386828cc8",
+    "semantic_hash": ""
+  },
+  "tools/upgrade_v2_to_v3.py": {
+    "mtime": 1795025887.028317,
+    "seen": 1796248510.3633385,
+    "ast_hash": "9026d2c3e12c49652a724dab5eb72b34",
+    "semantic_hash": ""
+  },
+  "CLAUDE.md": {
+    "mtime": 1796248497.4284563,
+    "seen": 1796248510.3633385,
+    "ast_hash": "dfe5fa7939121e96d61b54077cc9ab84",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1795025886.999321,
+    "seen": 1796248510.3633385,
+    "ast_hash": "5b5c76525cc8f7d83db8739bbb8b26a2",
+    "semantic_hash": ""
+  },
+  "docs/GOOGLE_PLAY.md": {
+    "mtime": 1795025887.0153165,
+    "seen": 1796248510.3633385,
+    "ast_hash": "11ed2527ab77758f23cc918720587703",
+    "semantic_hash": ""
+  },
+  "docs/PRIVACY_POLICY.md": {
+    "mtime": 1795371321.2274258,
+    "seen": 1796248510.3633385,
+    "ast_hash": "04507b20a95f2c37492bbb2b0109e2a7",
+    "semantic_hash": ""
+  },
+  "docs/RELEASE_SIGNING.md": {
+    "mtime": 1795025887.0163162,
+    "seen": 1796248510.3633385,
+    "ast_hash": "4bf22567786bf67cf27a705ac80b46b4",
+    "semantic_hash": ""
+  },
+  "docs/play-store/email-boas-vindas-testador.md": {
+    "mtime": 1795739683.0513608,
+    "seen": 1796248510.3633385,
+    "ast_hash": "ef26723cee0e696e3feb5970b0c834b1",
+    "semantic_hash": ""
+  },
+  "docs/play-store/ficha-pt-BR.md": {
+    "mtime": 1795052409.7255042,
+    "seen": 1796248510.3633385,
+    "ast_hash": "19b6a1afe2e4ac5c59d802fa9706cba3",
+    "semantic_hash": ""
+  },
+  "docs/privacidade.html": {
+    "mtime": 1795371321.228408,
+    "seen": 1796248510.3633385,
+    "ast_hash": "d81551edf1754e3dde114eff1377574a",
+    "semantic_hash": ""
+  },
+  "ios/README.md": {
+    "mtime": 1795371321.2294083,
+    "seen": 1796248510.3633385,
+    "ast_hash": "ae0f48183ed527c23ab10d213af6ecbe",
+    "semantic_hash": ""
+  },
+  "ios/docs/INSTALACAO_IPHONE.md": {
+    "mtime": 1795371321.2419322,
+    "seen": 1796248510.3633385,
+    "ast_hash": "e509632645748381dd85aab2b8085304",
+    "semantic_hash": ""
+  },
+  "docs/play-store/feature-graphic-1024x500.png": {
+    "mtime": 1795027828.6043468,
+    "seen": 1796248510.3633385,
+    "ast_hash": "66d072966bf9d4990757667ac7b72b77",
+    "semantic_hash": ""
+  },
+  "docs/play-store/icon-512.png": {
+    "mtime": 1795027828.4890869,
+    "seen": 1796248510.3633385,
+    "ast_hash": "accc1d537a77a16d318295e1d7811a25",
+    "semantic_hash": ""
+  },
+  "docs/play-store/screenshot-1-principal.png": {
+    "mtime": 1795052523.411919,
+    "seen": 1796248510.3633385,
+    "ast_hash": "b591389ad73c33b3e8ec1a46309d6dda",
+    "semantic_hash": ""
+  },
+  "docs/play-store/screenshot-2-configuracoes.png": {
+    "mtime": 1795052581.6637833,
+    "seen": 1796248510.3633385,
+    "ast_hash": "4b71b14664d3988c0372db98b2b5b541",
+    "semantic_hash": ""
+  },
+  "ios/SpeedAlertIOS/Resources/Assets.xcassets/AppIcon.appiconset/icon-1024.png": {
+    "mtime": 1795371321.2314079,
+    "seen": 1796248510.3633385,
+    "ast_hash": "5c82e35228e0e72f311a51fda2457e86",
+    "semantic_hash": ""
+  }
+}
