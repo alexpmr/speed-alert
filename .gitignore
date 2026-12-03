@@ -7,3 +7,7 @@ local.properties
 # Offline OSM database is restored by CI from a SHA-256-pinned release asset
 app/src/main/assets/df_roads_v3.sqlite
 app/src/github/assets/df_roads_v3.sqlite
+
+# graphify / Claude Code
+.claude/settings.local.json
+graphify-out/cache/
