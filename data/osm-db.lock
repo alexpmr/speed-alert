@@ -1,5 +1,5 @@
 # Offline OSM database bundled into the Android and iOS apps.
 # Updated by the "Rebuild offline OSM database" workflow (via pull request).
 # URL may point to a raw .sqlite release asset or to an .apk that contains assets/df_roads_v3.sqlite.
-URL=https://github.com/alexpmr/speed-alert/releases/download/osm-tiles-20261118-1718/df_roads_v3.sqlite
-SHA256=f8371491baef899a8e1f77c17ac0605c370a69f33a9cf9705c4cb54e523e3012
+URL=https://github.com/alexpmr/speed-alert/releases/download/osm-tiles-20261204-0731/df_roads_v3.sqlite
+SHA256=3ac852942a29dda3e65c384453f906470cdb9e107c552a045bd68bb03293d652
