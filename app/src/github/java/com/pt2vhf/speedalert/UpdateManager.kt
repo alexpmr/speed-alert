@@ -16,7 +16,6 @@ import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 import java.security.MessageDigest
-import java.util.UUID
 
 /**
  * Official OTA provider: PT2VHF website, NOT GitHub's release API.
@@ -26,7 +25,6 @@ import java.util.UUID
 object UpdateManager {
   private const val catalogUrl =
     "https://www.pt2vhf.com/update.php?product=speed&platform=android&kind=apk"
-  private const val activityUrl = "https://www.pt2vhf.com/speed_activity.php"
 
   private data class Package(
     val version:String,val notes:String,val url:String,val sha256:String,
@@ -72,32 +70,6 @@ object UpdateManager {
     } finally {conn.disconnect()}
   }
 
-  private fun reportOptIn(context:Context,version:String) {
-    val p=AppConfig.prefs(context)
-    if(!AppConfig.shareStats(p) || !p.getBoolean("statsNoticeAccepted",false))return
-    val id=p.getString("installUuid",null) ?: UUID.randomUUID().toString().also {
-      p.edit().putString("installUuid",it).apply()
-    }
-    val payload=JSONObject()
-      .put("product","speed-alert")
-      .put("install_id",id)
-      .put("version",version)
-      .put("platform","android")
-      .put("event","update_check").toString()
-    try {
-      val conn=connect(activityUrl)
-      try {
-        conn.requestMethod="POST"
-        conn.doOutput=true
-        conn.setRequestProperty("Content-Type","application/json; charset=utf-8")
-        conn.outputStream.use {it.write(payload.toByteArray(Charsets.UTF_8))}
-        conn.responseCode
-      } finally {conn.disconnect()}
-    } catch(_:Exception) {
-      // Never postpone or interrupt speed monitoring due to site availability.
-    }
-  }
-
   /** Parse the site JSON, including SHA-256 and official counted APK link. */
   private fun latestAvailable():Package? {
     val doc=JSONObject(fetchText(catalogUrl))
@@ -136,7 +108,6 @@ object UpdateManager {
     if(!AppConfig.autoUpdates(prefs) || !prefs.getBoolean("statsNoticeAccepted",false))
       return null
     val installed=currentVersion(context)
-    reportOptIn(context,installed)
     val item=latestAvailable()
     return if(item!=null && newer(item.version,installed))item.version else null
   }
@@ -144,7 +115,6 @@ object UpdateManager {
   fun check(activity:Activity,silent:Boolean) {
     val installed=currentVersion(activity)
     Thread {
-      reportOptIn(activity.applicationContext,installed)
       try {
         val pkg=latestAvailable()
         activity.runOnUiThread {

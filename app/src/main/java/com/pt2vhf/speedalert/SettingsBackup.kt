@@ -8,8 +8,8 @@ import org.json.JSONObject
  * Does not export pseudonymous installation identifiers, GPS, history or consent state.
  */
 object SettingsBackup {
-    private val booleans = listOf("keepScreenOn","offline","warnUnknown","manual",
-        "autoUpdates","shareStats","showCoords","tilesWifiOnly")
+    val booleanKeys = listOf("keepScreenOn","offline","warnUnknown","manual",
+        "autoUpdates","showCoords","tilesWifiOnly")
     private val ranges = mapOf(
         "tolerance" to (0..20),
         "volume" to (0..100), "manualLimit" to (10..160),
@@ -21,7 +21,7 @@ object SettingsBackup {
         val data=JSONObject().put("schema",1).put("product","speed-alert")
         val values=JSONObject()
         val snapshot=prefs.all
-        booleans.forEach { key ->
+        booleanKeys.forEach { key ->
             (snapshot[key] as? Boolean)?.let { values.put(key,it) }
         }
         ranges.keys.forEach { key ->
@@ -42,7 +42,7 @@ object SettingsBackup {
         val values=root.optJSONObject("settings") ?: error("Configurações ausentes")
         val edit=prefs.edit()
         var imported=0
-        for(key in booleans) {
+        for(key in booleanKeys) {
             if(!values.has(key))continue
             val value=values.opt(key)
             require(value is Boolean){"Valor inválido para $key"}

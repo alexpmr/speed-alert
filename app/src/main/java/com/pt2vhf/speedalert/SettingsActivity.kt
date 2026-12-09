@@ -82,8 +82,8 @@ class SettingsActivity : Activity() {
     manualLimit=seek(root,"Limite manual","manualLimit",60,160," km/h",minimum=10)
     manualLimit.isEnabled=useManual.isChecked
     seek(root,"Tolerância de velocidade","tolerance",0,20," km/h")
-    toggle(root,"Mostrar coordenadas GPS e \"Marcar erro\" na tela","showCoords",true)
-    add(root,label("Linha discreta abaixo da via. Toque nas coordenadas para copiar; \"Marcar erro\" guarda o local para relatar depois.",12f,Color.LTGRAY))
+    toggle(root,"Mostrar coordenadas GPS na tela","showCoords",true)
+    add(root,label("Linha discreta abaixo da via. Toque nas coordenadas para copiar.",12f,Color.LTGRAY))
     add(root,label("ALARME SONORO",18f,green))
     seek(root,"Volume relativo","volume",80,100,"%")
     add(root,label("O alarme segue o volume de MÍDIA do celular (ou do carro, no Bluetooth).",12f,Color.LTGRAY))
@@ -126,10 +126,8 @@ class SettingsActivity : Activity() {
         text="VERIFICAR ATUALIZAÇÃO AGORA"
         setOnClickListener { UpdateManager.check(this@SettingsActivity,false) }
       })
-      toggle(root,"Participar das estatísticas anônimas de instalações no site","shareStats",true)
-      add(root,label("Quando habilitado, a consulta envia um identificador aleatório persistente e a versão. A atividade é pseudônima, não plenamente anônima. Não são enviados GPS, trajeto nem velocidade. O país pode ser estimado pelo servidor. Você pode desativar a opção.",12f,Color.LTGRAY))
     } else {
-      add(root,label("As atualizações são entregues pelo Google Play. GPS, limites e alarmes funcionam totalmente no aparelho; só os relatos de erro que você confirmar são enviados (ao OpenStreetMap).",12f,Color.LTGRAY))
+      add(root,label("As atualizações são entregues pelo Google Play. GPS, limites e alarmes funcionam totalmente no aparelho.",12f,Color.LTGRAY))
     }
     add(root,Button(this).apply {
       text="POLÍTICA DE PRIVACIDADE"
@@ -138,15 +136,9 @@ class SettingsActivity : Activity() {
         catch(_:Exception) { Toast.makeText(this@SettingsActivity,AppConfig.PRIVACY_URL,Toast.LENGTH_LONG).show() }
       }
     })
-    add(root,label("RELATOS DE ERRO",18f,green))
-    add(root,label("Erros marcados com \"Marcar erro\" na tela principal. Complete e envie ao OpenStreetMap com o veículo parado.",12f,Color.LTGRAY))
-    add(root,Button(this).apply {
-      text="RELATOS DE ERRO (${Reports.pending(this@SettingsActivity)} pendentes)"
-      setOnClickListener { startActivity(Intent(this@SettingsActivity,ReportsActivity::class.java)) }
-    })
     tilesSection(root)
     add(root,label("CÓPIA DE SEGURANÇA",18f,green))
-    add(root,label("Exporte as configurações para um arquivo e importe-o em outro aparelho ou após reinstalar. Por segurança, o identificador das estatísticas e permissões não são exportados.",12f,Color.LTGRAY))
+    add(root,label("Exporte as configurações para um arquivo e importe-o em outro aparelho ou após reinstalar. Por segurança, permissões não são exportadas.",12f,Color.LTGRAY))
     add(root,Button(this).apply {
       text="EXPORTAR CONFIGURAÇÕES"
       setOnClickListener {

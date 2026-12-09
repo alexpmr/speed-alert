@@ -10,7 +10,6 @@ Aplicativo Android independente (8.0+) com velocidade GNSS e limites offline OSM
 - Dados OSM v3: vias, limites explícitos, nomes/referências e radares em nós vinculados às vias.
 - Alertas independentes de radares; tom contínuo quando radar da mesma way à frente e excesso verificado (experimental).
 - Consulta OTA GitHub Releases, download HTTPS com SHA-256 e instalação com confirmação do Android.
-- Estatísticas opt-in no site /speed: UUID aleatório por instalação e versão, sem dados de trajetos ou posição.
 - Operação de GPS/limites/alertas completamente offline; OTA só com Internet.
 
 ## Compilação
@@ -43,7 +42,7 @@ O novo APK com certificado de release também será incompatível com as betas h
 - iOS: implementação SwiftUI independente, com monitoramento GPS, base offline v3, radar e áudio em segundo plano. Código em ios/; compilação para simulador em Actions. IPA para iPhone exige credenciais Apple e TestFlight/App Store ou distribuição autorizada.
 
 ## Google Play
-- Dois flavors: `github` (APK do site com OTA e estatísticas opcionais) e `play` (AAB para o Google Play, sem OTA, sem `REQUEST_INSTALL_PACKAGES` e sem acesso à Internet, exigências da política do Play).
+- Dois flavors: `github` (APK do site com OTA) e `play` (AAB para o Google Play, sem OTA, sem `REQUEST_INSTALL_PACKAGES` e sem acesso à Internet, exigências da política do Play).
 - compileSdk/targetSdk 36 (exigência do Play desde 31/08/2026), com telas edge-to-edge que respeitam as barras do sistema.
 - AAB: workflow manual **Build Google Play bundle (AAB)**. Passo a passo do Console, Segurança dos dados, declaração do serviço em primeiro plano e regra dos 12 testadores em [docs/GOOGLE_PLAY.md](docs/GOOGLE_PLAY.md). Política de privacidade: [docs/PRIVACY_POLICY.md](docs/PRIVACY_POLICY.md).
 - Compilação local: JDK 17+, Gradle 8.14.3, SDK 36 (`gradle :app:bundlePlayRelease` ou `:app:assembleGithubRelease`).
@@ -66,3 +65,9 @@ O novo APK com certificado de release também será incompatível com as betas h
 - "Marcar erro" e "Relatos de erro": relatos publicados como notas públicas no OpenStreetMap, só com confirmação.
 - As bases são carregadas em segundo plano e substituídas a cada atualização do app.
 - O APK do site continua levando a base do DF para uso offline imediato.
+
+## 1.0.10 — limpeza
+- Removidos "Marcar erro", a tela "Relatos de erro" e o envio de notas ao OpenStreetMap. Limites errados continuam sendo corrigidos direto no OpenStreetMap; a correção entra na próxima regeneração da base.
+- Removidas as estatísticas de instalações do APK do site (opção, UUID e envio a `speed_activity.php`). A checagem de atualizações do APK do site continua.
+- Na primeira abertura após atualizar, o app apaga relatos guardados e o UUID das estatísticas.
+- Regras de escolha da via (distância, direção e via ambígua) extraídas para `RoadMatcher`, com testes unitários.
