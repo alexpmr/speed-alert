@@ -5,6 +5,30 @@ Itens registrados a partir de relatos de testadores e do mantenedor. Não implem
 
 ## Pendentes
 
+### Tirar do app a opção de relatar erro de mapa ou de limite (08/12/2026)
+
+- **Pedido do mantenedor:** remover a opção de informar erro no mapa ou na velocidade. Uma forma viável de receber esses
+  relatos será estudada depois; até lá o app não oferece o recurso.
+- **Onde está (Android):**
+  - botão "Marcar erro" na linha de coordenadas da tela principal (`MainActivity.kt`, `markError()`);
+  - seção "Relatos de erro" em Configurações (`SettingsActivity.kt`), que abre `ReportsActivity.kt`;
+  - `Reports.kt`, que guarda os relatos no aparelho e publica notas no OpenStreetMap;
+  - texto da opção "Mostrar coordenadas GPS e \"Marcar erro\"" em Configurações e o aviso inicial
+    (`StartupDisclaimer.kt`), que citam os relatos.
+- **iPhone:** a versão iOS não tem o recurso; nada a mudar lá.
+- **Textos fora do app que também citam o recurso:** política de privacidade (`docs/PRIVACY_POLICY.md` e
+  `docs/privacidade.html`, seção "Relatos de erro"), e-mail de boas-vindas (`docs/play-store/email-boas-vindas-testador.md`)
+  e a ficha da Play Store, se mencionar.
+- **Critérios de aceite:**
+  - a tela principal não mostra "Marcar erro", e as coordenadas continuam funcionando (tocar copia);
+  - Configurações não tem mais "Relatos de erro";
+  - o app não faz nenhuma chamada à API de notas do OpenStreetMap;
+  - relatos já guardados no aparelho são apagados ou ignorados sem erro após a atualização;
+  - política de privacidade e textos de ajuda atualizados na mesma versão;
+  - testes e build do flavor Play passam no CI.
+- **Depois:** definir com o mantenedor como os usuários poderão relatar limites errados (por exemplo, e-mail ou
+  formulário no site) antes de criar outra forma no app.
+
 ### Limite errado na Av. das Nações, em frente à PGR (Brasília) — 80 km/h no app, 60 km/h na via (24/11/2026)
 
 - **Relato:** Leandro Gonçalves (testador, e-mail de 23/11/2026): o limite do trecho da Avenida das Nações em frente à
