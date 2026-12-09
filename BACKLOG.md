@@ -5,7 +5,26 @@ Itens registrados a partir de relatos de testadores e do mantenedor. Não implem
 
 ## Pendentes
 
-### Tirar do app a opção de relatar erro de mapa ou de limite (08/12/2026)
+### Bolha flutuante sobre outros apps (1.0.11) (08/12/2026)
+
+- **Ideia:** um pequeno velocímetro com o limite da via por cima do Waze ou do Google Maps.
+- **Pontos a decidir:** permissão de sobrepor outros apps (o usuário libera), posição e tamanho da bolha, toque para
+  abrir o app, e se ela aparece só com o monitoramento ativo. Conferir a política do Play para `SYSTEM_ALERT_WINDOW`.
+- **Critérios de aceite:** a bolha mostra velocidade e limite atualizados, pode ser movida e desligada em
+  Configurações, e some quando o monitoramento para.
+
+### Ligar e desligar com o Bluetooth do carro (1.0.11) (08/12/2026)
+
+- **Ideia:** o monitoramento começa quando o celular conecta a um aparelho Bluetooth escolhido (o som do carro) e para
+  quando desconecta.
+- **Pontos a decidir:** escolha do aparelho em Configurações, permissão `BLUETOOTH_CONNECT` (Android 12+), limites
+  do Android para iniciar serviço de localização em segundo plano.
+- **Critérios de aceite:** com a opção ligada, conectar ao aparelho escolhido inicia o monitoramento e desconectar
+  para; com a opção desligada, nada muda.
+
+## Na versão 1.0.10 (branch `fix/1.0.10`, aguardando lançamento)
+
+### [Feito] Tirar do app a opção de relatar erro de mapa ou de limite (08/12/2026)
 
 - **Pedido do mantenedor:** remover a opção de informar erro no mapa ou na velocidade. Uma forma viável de receber esses
   relatos será estudada depois; até lá o app não oferece o recurso.
@@ -28,6 +47,22 @@ Itens registrados a partir de relatos de testadores e do mantenedor. Não implem
   - testes e build do flavor Play passam no CI.
 - **Depois:** definir com o mantenedor como os usuários poderão relatar limites errados (por exemplo, e-mail ou
   formulário no site) antes de criar outra forma no app.
+
+### [Feito] Tirar as estatísticas de instalações do APK do site (08/12/2026)
+
+- A seção "Instalações e países" saiu do site; o app deixou de enviar UUID e versão a `speed_activity.php`.
+- O app apaga o UUID antigo na primeira abertura. A checagem de atualizações do APK do site continua.
+- `speed_stats.php` e `speed_activity.php` continuam no servidor; apagar é decisão do mantenedor.
+
+### [Feito] Testes da escolha da via (08/12/2026)
+
+- Regras de distância, direção e via ambígua extraídas para `RoadMatcher`, com testes unitários.
+
+### Ao lançar a 1.0.10 no Play (manual, no Play Console)
+
+- Revisar a **Segurança dos dados**: desmarcar "Localização precisa" e "Outro conteúdo gerado pelo usuário"
+  (ver `docs/GOOGLE_PLAY.md`).
+- Tirar da descrição da ficha a frase sobre marcar limite errado (já removida de `docs/play-store/ficha-pt-BR.md`).
 
 ## Concluídos
 

@@ -102,9 +102,8 @@ class Roads(context:Context) {
     if(!loc.hasBearing())return Result(null,"AGUARDANDO DIREÇÃO GPS")
     val tlat=floor(lat*1000.0).toInt()
     val tlon=floor(lon*1000.0).toInt()
-    data class Match(val score:Double,val speed:Double?,val name:String,val wayid:Long,val db:Db)
-    val candidates=ArrayList<Match>()
-    try { for(src in here) {
+    val candidates=ArrayList<RoadMatcher.Candidate>()
+    try { for((index,src) in here.withIndex()) {
       src.db.rawQuery(
         "SELECT r.lat1,r.lon1,r.lat2,r.lon2,r.fwd,r.bwd,r.name,r.ref,r.wayid "+
         "FROM road_tiles t JOIN roads r ON t.road_id=r.id "+
@@ -113,41 +112,24 @@ class Roads(context:Context) {
         arrayOf((tlat-1).toString(),(tlat+1).toString(),
           (tlon-1).toString(),(tlon+1).toString())
       ).use { c ->
-        val factor=111320.0*cos(Math.toRadians(lat))
         while(c.moveToNext()) {
-          val x1=(c.getDouble(1)-lon)*factor
-          val y1=(c.getDouble(0)-lat)*111320.0
-          val x2=(c.getDouble(3)-lon)*factor
-          val y2=(c.getDouble(2)-lat)*111320.0
-          val dx=x2-x1;val dy=y2-y1
-          val n=dx*dx+dy*dy
-          if(n<1.0)continue
-          val t=(-(x1*dx+y1*dy)/n).coerceIn(0.0,1.0)
-          val distance=hypot(x1+t*dx,y1+t*dy)
-          if(distance>27.0)continue
-          val segmentBearing=(Math.toDegrees(atan2(dx,dy))+360.0)%360.0
-          val f=angle(loc.bearing.toDouble(),segmentBearing)
-          val b=angle(loc.bearing.toDouble(),(segmentBearing+180)%360)
-          val heading=min(f,b)
-          if(heading>45.0)continue
-          val column=if(f<=b)4 else 5
+          val hit=RoadMatcher.hit(lat,lon,loc.bearing.toDouble(),
+            c.getDouble(0),c.getDouble(1),c.getDouble(2),c.getDouble(3)) ?: continue
+          val column=if(hit.forward)4 else 5
           val max=if(c.isNull(column))null else c.getDouble(column)
           val named=c.getString(6).orEmpty().ifBlank{c.getString(7).orEmpty()}
-          candidates.add(Match(distance+heading*0.3,max,named,c.getLong(8),src))
+          candidates.add(RoadMatcher.Candidate(hit.score,max,named,c.getLong(8),index))
         }
       }
     } } catch(e:Exception) {
       Log.e("PT2VHF.Roads","Road query failed",e)
       return Result(null,"ERRO CONSULTA OFFLINE: "+e.javaClass.simpleName)
     }
-    candidates.sortBy {it.score}
-    val best=candidates.firstOrNull()?:return Result(null,"VIA OU LIMITE NÃO CADASTRADO")
-    val competing=candidates.drop(1).any {
-      it.score-best.score<7.0 && it.wayid!=best.wayid &&
-      (it.speed!=best.speed || (it.name.isNotBlank() && best.name.isNotBlank() && it.name!=best.name))
+    val best=when(val pick=RoadMatcher.pick(candidates)) {
+      RoadMatcher.Pick.None -> return Result(null,"VIA OU LIMITE NÃO CADASTRADO")
+      RoadMatcher.Pick.Ambiguous -> return Result(null,"VIA AMBÍGUA")
+      is RoadMatcher.Pick.Best -> pick.candidate
     }
-    if(competing)return Result(null,"VIA AMBÍGUA")
-    return Result(best.speed,"OSM OFFLINE • "+best.db.label,best.name.ifBlank{"Via não identificada"},best.wayid)
+    return Result(best.speed,"OSM OFFLINE • "+here[best.source].label,best.name.ifBlank{"Via não identificada"},best.wayid)
   }
-  private fun angle(a:Double,b:Double)=abs((a-b+540.0)%360.0-180.0)
 }
