@@ -12,8 +12,8 @@ Itens registrados a partir de relatos de testadores e do mantenedor. Não implem
   - Android: linha `roadSource` da tela principal (`MainActivity.kt`), com o texto montado em `Roads.resolve`
     (`"OSM OFFLINE • " + rótulo da base`, por exemplo "OSM OFFLINE • bloco s16w048", "OSM OFFLINE • Centro-Oeste"
     ou "OSM OFFLINE • OpenStreetMap"; rótulos em `Roads.regionLabel`).
-  - iPhone: o mesmo texto como "OSM • DF e entorno" / "OSM • OpenStreetMap" (`OfflineRoads.swift`). Confirmar com
-    o mantenedor se o iPhone muda junto.
+  - iPhone: o mesmo texto como "OSM • DF e entorno" / "OSM • OpenStreetMap" (`OfflineRoads.swift`). Muda junto
+    (confirmado pelo mantenedor em 14/12/2026); o crédito do OSM já está nas Configurações do iPhone.
 - **Manter:** os avisos de estado que usam a mesma linha ("AGUARDANDO DIREÇÃO GPS", "VIA AMBÍGUA",
   "VIA OU LIMITE NÃO CADASTRADO", "REGIÃO SEM BASE OFFLINE", erros da base). Sem via identificada, a linha continua
   explicando o motivo.
