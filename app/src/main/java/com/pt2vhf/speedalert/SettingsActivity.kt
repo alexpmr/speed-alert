@@ -136,6 +136,7 @@ class SettingsActivity : Activity() {
         catch(_:Exception) { Toast.makeText(this@SettingsActivity,AppConfig.PRIVACY_URL,Toast.LENGTH_LONG).show() }
       }
     })
+    add(root,label("Dados de vias: © OpenStreetMap contributors (ODbL 1.0).",12f,Color.LTGRAY))
     tilesSection(root)
     add(root,label("CÓPIA DE SEGURANÇA",18f,green))
     add(root,label("Exporte as configurações para um arquivo e importe-o em outro aparelho ou após reinstalar. Por segurança, permissões não são exportadas.",12f,Color.LTGRAY))

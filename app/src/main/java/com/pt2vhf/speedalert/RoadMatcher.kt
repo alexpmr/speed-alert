@@ -42,8 +42,7 @@ object RoadMatcher {
     return Hit(distance,heading,f<=b)
   }
 
-  /** [source] is an index the caller uses to find which database the road came from. */
-  data class Candidate(val score:Double,val speed:Double?,val name:String,val wayid:Long,val source:Int=0)
+  data class Candidate(val score:Double,val speed:Double?,val name:String,val wayid:Long)
 
   sealed class Pick {
     object None:Pick()

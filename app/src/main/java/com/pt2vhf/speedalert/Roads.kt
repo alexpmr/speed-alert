@@ -103,7 +103,7 @@ class Roads(context:Context) {
     val tlat=floor(lat*1000.0).toInt()
     val tlon=floor(lon*1000.0).toInt()
     val candidates=ArrayList<RoadMatcher.Candidate>()
-    try { for((index,src) in here.withIndex()) {
+    try { for(src in here) {
       src.db.rawQuery(
         "SELECT r.lat1,r.lon1,r.lat2,r.lon2,r.fwd,r.bwd,r.name,r.ref,r.wayid "+
         "FROM road_tiles t JOIN roads r ON t.road_id=r.id "+
@@ -118,18 +118,13 @@ class Roads(context:Context) {
           val column=if(hit.forward)4 else 5
           val max=if(c.isNull(column))null else c.getDouble(column)
           val named=c.getString(6).orEmpty().ifBlank{c.getString(7).orEmpty()}
-          candidates.add(RoadMatcher.Candidate(hit.score,max,named,c.getLong(8),index))
+          candidates.add(RoadMatcher.Candidate(hit.score,max,named,c.getLong(8)))
         }
       }
     } } catch(e:Exception) {
       Log.e("PT2VHF.Roads","Road query failed",e)
       return Result(null,"ERRO CONSULTA OFFLINE: "+e.javaClass.simpleName)
     }
-    val best=when(val pick=RoadMatcher.pick(candidates)) {
-      RoadMatcher.Pick.None -> return Result(null,"VIA OU LIMITE NÃO CADASTRADO")
-      RoadMatcher.Pick.Ambiguous -> return Result(null,"VIA AMBÍGUA")
-      is RoadMatcher.Pick.Best -> pick.candidate
-    }
-    return Result(best.speed,"OSM OFFLINE • "+here[best.source].label,best.name.ifBlank{"Via não identificada"},best.wayid)
+    return RoadText.result(RoadMatcher.pick(candidates))
   }
 }

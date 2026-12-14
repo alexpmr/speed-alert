@@ -5,7 +5,26 @@ Itens registrados a partir de relatos de testadores e do mantenedor. Não implem
 
 ## Pendentes
 
-### Tirar da tela principal a fonte "OSM" e o bloco (14/12/2026)
+### Bolha flutuante sobre outros apps (1.0.12) (08/12/2026)
+
+- **Ideia:** um pequeno velocímetro com o limite da via por cima do Waze ou do Google Maps.
+- **Pontos a decidir:** permissão de sobrepor outros apps (o usuário libera), posição e tamanho da bolha, toque para
+  abrir o app, e se ela aparece só com o monitoramento ativo. Conferir a política do Play para `SYSTEM_ALERT_WINDOW`.
+- **Critérios de aceite:** a bolha mostra velocidade e limite atualizados, pode ser movida e desligada em
+  Configurações, e some quando o monitoramento para.
+
+### Ligar e desligar com o Bluetooth do carro (1.0.12) (08/12/2026)
+
+- **Ideia:** o monitoramento começa quando o celular conecta a um aparelho Bluetooth escolhido (o som do carro) e para
+  quando desconecta.
+- **Pontos a decidir:** escolha do aparelho em Configurações, permissão `BLUETOOTH_CONNECT` (Android 12+), limites
+  do Android para iniciar serviço de localização em segundo plano.
+- **Critérios de aceite:** com a opção ligada, conectar ao aparelho escolhido inicia o monitoramento e desconectar
+  para; com a opção desligada, nada muda.
+
+## Na versão 1.0.11 (branch `fix/1.0.10`, aguardando lançamento)
+
+### [Feito] Tirar da tela principal a fonte "OSM" e o bloco (14/12/2026)
 
 - **Pedido do mantenedor:** tirar a informação do OSM e do bloco que aparece abaixo do nome da via.
 - **Só visual:** nenhuma funcionalidade muda. Busca do limite, alertas, base offline, download de blocos e áreas
@@ -28,24 +47,7 @@ Itens registrados a partir de relatos de testadores e do mantenedor. Não implem
   - Configurações mostra o crédito do OpenStreetMap;
   - testes e build passam no CI.
 
-### Bolha flutuante sobre outros apps (1.0.11) (08/12/2026)
-
-- **Ideia:** um pequeno velocímetro com o limite da via por cima do Waze ou do Google Maps.
-- **Pontos a decidir:** permissão de sobrepor outros apps (o usuário libera), posição e tamanho da bolha, toque para
-  abrir o app, e se ela aparece só com o monitoramento ativo. Conferir a política do Play para `SYSTEM_ALERT_WINDOW`.
-- **Critérios de aceite:** a bolha mostra velocidade e limite atualizados, pode ser movida e desligada em
-  Configurações, e some quando o monitoramento para.
-
-### Ligar e desligar com o Bluetooth do carro (1.0.11) (08/12/2026)
-
-- **Ideia:** o monitoramento começa quando o celular conecta a um aparelho Bluetooth escolhido (o som do carro) e para
-  quando desconecta.
-- **Pontos a decidir:** escolha do aparelho em Configurações, permissão `BLUETOOTH_CONNECT` (Android 12+), limites
-  do Android para iniciar serviço de localização em segundo plano.
-- **Critérios de aceite:** com a opção ligada, conectar ao aparelho escolhido inicia o monitoramento e desconectar
-  para; com a opção desligada, nada muda.
-
-## Na versão 1.0.10 (branch `fix/1.0.10`, aguardando lançamento)
+## Na versão 1.0.10 (mesmo branch; a 1.0.11 inclui tudo)
 
 ### [Feito] Tirar do app a opção de relatar erro de mapa ou de limite (08/12/2026)
 

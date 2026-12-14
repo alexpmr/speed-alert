@@ -173,7 +173,7 @@ final class SpeedModel:NSObject,ObservableObject,CLLocationManagerDelegate {
             tilesError != nil ? "FALHA AO BAIXAR DO OPENSTREETMAP — tentando de novo" :
             "SEM DADOS DO OPENSTREETMAP AQUI")
         roadName=road.name
-        source=preferences.manualEnabled ? "MANUAL • "+road.source : road.source
+        source=RoadMatch.withManual(preferences.manualEnabled, road.source)
         limit=preferences.manualEnabled ? preferences.manualLimit : road.speed
         let exceeding=limit.map {kmh > $0+preferences.tolerance} ?? false
         alerting=exceeding

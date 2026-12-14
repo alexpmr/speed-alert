@@ -48,9 +48,9 @@
     "semantic_hash": ""
   },
   ".github/workflows/speed-alert-apk.yml": {
-    "mtime": 1796777927.3607368,
-    "seen": 1796777934.6454678,
-    "ast_hash": "d8b3de86572a41ff45353ae869bbd768",
+    "mtime": 1797292036.3406487,
+    "seen": 1797292070.4459054,
+    "ast_hash": "fbf9905fb312a2f1bbc4a7159a0823c5",
     "semantic_hash": ""
   },
   ".github/workflows/test-release-signing.yml": {
@@ -60,9 +60,9 @@
     "semantic_hash": ""
   },
   "app/build.gradle.kts": {
-    "mtime": 1796777914.3366413,
-    "seen": 1796777934.6454678,
-    "ast_hash": "f690859ee99d8c4678e5b68d84b2c590",
+    "mtime": 1797292036.3101032,
+    "seen": 1797292070.4459054,
+    "ast_hash": "c965a5b203bb549724efa4e7106e5741",
     "semantic_hash": ""
   },
   "app/src/github/java/com/pt2vhf/speedalert/StoreUpdates.kt": {
@@ -102,15 +102,15 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/pt2vhf/speedalert/MainActivity.kt": {
-    "mtime": 1796777812.7783892,
-    "seen": 1796777934.6454678,
-    "ast_hash": "e559a35881754bdea226c89959fe87ac",
+    "mtime": 1797291936.6452632,
+    "seen": 1797292070.4459054,
+    "ast_hash": "2ef852cdeb8590f9126ac95971c572a7",
     "semantic_hash": ""
   },
   "app/src/main/java/com/pt2vhf/speedalert/MonitorService.kt": {
-    "mtime": 1795050920.6835415,
-    "seen": 1796248510.3633385,
-    "ast_hash": "d2972e80bbe7f06ea1071f78afd3f6ec",
+    "mtime": 1797291936.4649534,
+    "seen": 1797292070.4459054,
+    "ast_hash": "1ff7bd4b1f0fac3a8a1b797b35d55603",
     "semantic_hash": ""
   },
   "app/src/main/java/com/pt2vhf/speedalert/OnlineTiles.kt": {
@@ -126,15 +126,15 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/pt2vhf/speedalert/Roads.kt": {
-    "mtime": 1796777786.2143347,
-    "seen": 1796777934.6454678,
-    "ast_hash": "fa09bcc7886062281cb40e55f38ecb07",
+    "mtime": 1797291936.2631857,
+    "seen": 1797292070.4459054,
+    "ast_hash": "2405b3b99556e02c2c5c43c6f9e4b250",
     "semantic_hash": ""
   },
   "app/src/main/java/com/pt2vhf/speedalert/SettingsActivity.kt": {
-    "mtime": 1796777812.78039,
-    "seen": 1796777934.6454678,
-    "ast_hash": "41f4d70dd5767fff9975d1dc0aaec932",
+    "mtime": 1797291976.3979092,
+    "seen": 1797292070.4459054,
+    "ast_hash": "2c18ad206fd6b183ff61791a7c8c8c59",
     "semantic_hash": ""
   },
   "app/src/main/java/com/pt2vhf/speedalert/SettingsBackup.kt": {
@@ -216,9 +216,9 @@
     "semantic_hash": ""
   },
   "ios/SpeedAlertIOS/Sources/OfflineRoads.swift": {
-    "mtime": 1795371321.2359276,
-    "seen": 1796248510.3633385,
-    "ast_hash": "91648c525504feb01241c97ff12742f4",
+    "mtime": 1797291976.5150733,
+    "seen": 1797292070.4459054,
+    "ast_hash": "64233cf6754376051c5a4d8da13b29ad",
     "semantic_hash": ""
   },
   "ios/SpeedAlertIOS/Sources/OnlineTiles.swift": {
@@ -252,9 +252,9 @@
     "semantic_hash": ""
   },
   "ios/SpeedAlertIOS/Sources/SpeedModel.swift": {
-    "mtime": 1795371321.238925,
-    "seen": 1796248510.3633385,
-    "ast_hash": "3a26f0c191d7ae59a157e4a11cb56b81",
+    "mtime": 1797291976.575794,
+    "seen": 1797292070.4459054,
+    "ast_hash": "2a58fec0ff9d0e7b65c18d16a75b01cf",
     "semantic_hash": ""
   },
   "ios/SpeedAlertIOS/Sources/SpeedPreferences.swift": {
@@ -366,9 +366,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796777907.7333775,
-    "seen": 1796777934.6454678,
-    "ast_hash": "2cdb98fd4a036667b937a9230e1e2ab3",
+    "mtime": 1797292054.5529237,
+    "seen": 1797292070.4459054,
+    "ast_hash": "7e95ed50dbf91eb388810fc4bf42040a",
     "semantic_hash": ""
   },
   "docs/GOOGLE_PLAY.md": {
@@ -456,9 +456,9 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/pt2vhf/speedalert/RoadMatcher.kt": {
-    "mtime": 1796777770.689526,
-    "seen": 1796777934.6454678,
-    "ast_hash": "e3cde4a03794dc6af48894b2db93236c",
+    "mtime": 1797291936.3580945,
+    "seen": 1797292070.4459054,
+    "ast_hash": "06febbcc5aa5b050a6660eb47d26e66f",
     "semantic_hash": ""
   },
   "app/src/test/java/com/pt2vhf/speedalert/LegacyDataTest.kt": {
@@ -474,15 +474,33 @@
     "semantic_hash": ""
   },
   "BACKLOG.md": {
-    "mtime": 1796777927.456427,
-    "seen": 1796777934.6454678,
-    "ast_hash": "19737ee0e0ed225a754d28fb724362dd",
+    "mtime": 1797292036.5951395,
+    "seen": 1797292070.4459054,
+    "ast_hash": "18c05c149ab07a6ec1e36c3b564c7199",
     "semantic_hash": ""
   },
   "docs/play-store/pedido-producao.md": {
     "mtime": 1796525692.8522937,
     "seen": 1796777934.6454678,
     "ast_hash": "772d5cbd5b385f1f225faf176ffd44da",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/pt2vhf/speedalert/RoadText.kt": {
+    "mtime": 1797291914.1314273,
+    "seen": 1797292070.4459054,
+    "ast_hash": "421f01170a4caa3e55f80a39278eab16",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/com/pt2vhf/speedalert/RoadTextTest.kt": {
+    "mtime": 1797291879.5077147,
+    "seen": 1797292070.4459054,
+    "ast_hash": "ac275cfa9114c25a5bb6592547f0cd06",
+    "semantic_hash": ""
+  },
+  "ios/SpeedAlertIOS/Tests/RoadTextTests.swift": {
+    "mtime": 1797291879.6000948,
+    "seen": 1797292070.4459054,
+    "ast_hash": "ae907d6fa3a37fc6207a0d61fefabbf8",
     "semantic_hash": ""
   }
 }

@@ -194,7 +194,7 @@ class MainActivity:Activity() {
             maxLines=2
             ellipsize=android.text.TextUtils.TruncateAt.END
         }
-        roadSource=label("Base de vias offline",13f,secondary).apply {gravity=Gravity.START}
+        roadSource=label("",13f,secondary).apply {gravity=Gravity.START}
         add(labels,roadText)
         add(labels,roadSource)
         coordRow=LinearLayout(this).apply {gravity=Gravity.CENTER_VERTICAL}
@@ -342,7 +342,7 @@ class MainActivity:Activity() {
         speedText.text=if(v>=0)v.roundToInt().toString() else "—"
         plate.limit=if(max>0)max.roundToInt().toString() else "—"
         roadText.text=street.ifBlank{"Via não identificada"}
-        roadSource.text=source.ifBlank{"Fonte indisponível"}
+        roadSource.text=source
         gpsBars.level=when {
             accuracy<0f -> 0
             accuracy<=10f -> 4

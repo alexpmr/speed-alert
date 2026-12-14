@@ -71,3 +71,7 @@ O novo APK com certificado de release também será incompatível com as betas h
 - Removidas as estatísticas de instalações do APK do site (opção, UUID e envio a `speed_activity.php`). A checagem de atualizações do APK do site continua.
 - Na primeira abertura após atualizar, o app apaga relatos guardados e o UUID das estatísticas.
 - Regras de escolha da via (distância, direção e via ambígua) extraídas para `RoadMatcher`, com testes unitários.
+
+## 1.0.11 — tela principal mais limpa
+- Abaixo do nome da via não aparece mais a origem dos dados ("OSM OFFLINE • bloco …", "OSM • DF e entorno"). Os avisos de estado (via ambígua, sem limite, aguardando direção) continuam. Mudança só visual, no Android e no iPhone.
+- Android: crédito "Dados de vias: © OpenStreetMap contributors (ODbL 1.0)" em Configurações, como no iPhone.
