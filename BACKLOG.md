@@ -8,6 +8,8 @@ Itens registrados a partir de relatos de testadores e do mantenedor. Não implem
 ### Tirar da tela principal a fonte "OSM" e o bloco (14/12/2026)
 
 - **Pedido do mantenedor:** tirar a informação do OSM e do bloco que aparece abaixo do nome da via.
+- **Só visual:** nenhuma funcionalidade muda. Busca do limite, alertas, base offline, download de blocos e áreas
+  continuam iguais; só o texto da fonte deixa de aparecer na tela principal.
 - **Onde está:**
   - Android: linha `roadSource` da tela principal (`MainActivity.kt`), com o texto montado em `Roads.resolve`
     (`"OSM OFFLINE • " + rótulo da base`, por exemplo "OSM OFFLINE • bloco s16w048", "OSM OFFLINE • Centro-Oeste"
