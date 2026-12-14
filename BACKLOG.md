@@ -5,6 +5,27 @@ Itens registrados a partir de relatos de testadores e do mantenedor. Não implem
 
 ## Pendentes
 
+### Tirar da tela principal a fonte "OSM" e o bloco (14/12/2026)
+
+- **Pedido do mantenedor:** tirar a informação do OSM e do bloco que aparece abaixo do nome da via.
+- **Onde está:**
+  - Android: linha `roadSource` da tela principal (`MainActivity.kt`), com o texto montado em `Roads.resolve`
+    (`"OSM OFFLINE • " + rótulo da base`, por exemplo "OSM OFFLINE • bloco s16w048", "OSM OFFLINE • Centro-Oeste"
+    ou "OSM OFFLINE • OpenStreetMap"; rótulos em `Roads.regionLabel`).
+  - iPhone: o mesmo texto como "OSM • DF e entorno" / "OSM • OpenStreetMap" (`OfflineRoads.swift`). Confirmar com
+    o mantenedor se o iPhone muda junto.
+- **Manter:** os avisos de estado que usam a mesma linha ("AGUARDANDO DIREÇÃO GPS", "VIA AMBÍGUA",
+  "VIA OU LIMITE NÃO CADASTRADO", "REGIÃO SEM BASE OFFLINE", erros da base). Sem via identificada, a linha continua
+  explicando o motivo.
+- **Crédito do OpenStreetMap:** a licença ODbL exige atribuição. No Android essa linha é hoje o único crédito dentro
+  do app, então incluir "Dados de vias: © OpenStreetMap contributors (ODbL 1.0)" em Configurações, como já existe no
+  iPhone.
+- **Critérios de aceite:**
+  - com via identificada, a tela mostra o nome da via sem "OSM" nem bloco ou região;
+  - os avisos de estado continuam aparecendo na mesma posição;
+  - Configurações mostra o crédito do OpenStreetMap;
+  - testes e build passam no CI.
+
 ### Bolha flutuante sobre outros apps (1.0.11) (08/12/2026)
 
 - **Ideia:** um pequeno velocímetro com o limite da via por cima do Waze ou do Google Maps.
