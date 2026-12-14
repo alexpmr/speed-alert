@@ -33,7 +33,7 @@ final class OnlineTilesTests: XCTestCase {
         let north = try XCTUnwrap(roads.lookup(fix(course: 0)))
         XCTAssertEqual(north.speed, 60)
         XCTAssertEqual(north.name, "Eixo Teste")
-        XCTAssertEqual(north.source, "OSM • OpenStreetMap")
+        XCTAssertEqual(north.source, "")  // 1.0.11: a found road shows no data source on screen
         XCTAssertEqual(roads.lookup(fix(course: 180))?.speed, 40)
         XCTAssertFalse(roads.bundledCovers(-15.795, -47.85))
     }
