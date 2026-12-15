@@ -5,6 +5,18 @@ Itens registrados a partir de relatos de testadores e do mantenedor. Não implem
 
 ## Pendentes
 
+### Nome curto embaixo do ícone: "Speed Alert" (14/12/2026)
+
+- **Pedido do mantenedor:** no aparelho, embaixo do ícone, trocar "PT2VHF Speed Alert" por só "Speed Alert", porque
+  o nome longo fica cortado. Só no ícone.
+- **O que não muda:** nome na loja (Play e App Store), pacote, ícone, site e textos dentro do app.
+- **Android:** `android:label="Speed Alert"` na `SplashActivity` (a atividade do ícone) em `AndroidManifest.xml`; o
+  `android:label` do `<application>` continua "PT2VHF Speed Alert" (Configurações > Apps e notificações).
+- **iPhone:** `CFBundleDisplayName` = "Speed Alert" em `ios/SpeedAlertIOS/Resources/Info.plist`. No iPhone esse
+  nome também aparece nos avisos de permissão e em Ajustes; o `CFBundleName` fica como está.
+- **Critérios de aceite:** depois de instalar, a tela inicial mostra "Speed Alert" embaixo do ícone no Android e no
+  iPhone; a ficha do Play continua "PT2VHF Speed Alert".
+
 ### Bolha flutuante sobre outros apps (1.0.12) (08/12/2026)
 
 - **Ideia:** um pequeno velocímetro com o limite da via por cima do Waze ou do Google Maps.
