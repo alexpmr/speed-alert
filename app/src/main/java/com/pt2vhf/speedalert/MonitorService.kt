@@ -155,7 +155,7 @@ class MonitorService:Service() {
       else -> "DENTRO DO LIMITE"
     }
     publish(State(speed,max?:-1.0,message,
-      if(AppConfig.manual(prefs)) "MANUAL • "+selected.source else selected.source,
+      RoadText.withManual(AppConfig.manual(prefs),selected.source),
       excess,selected.roadName,AppConfig.muted(prefs),loc.accuracy,
       loc.latitude,loc.longitude,if(loc.hasBearing())loc.bearing else -1f,selected.wayId))
   }

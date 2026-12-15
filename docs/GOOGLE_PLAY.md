@@ -3,8 +3,8 @@
 ## Duas variantes (product flavors)
 | Flavor | Saída | Distribuição | OTA do site | Internet/estatísticas |
 |---|---|---|---|---|
-| `github` | APK | pt2vhf.com / GitHub Releases | sim | sim (opt-out) |
-| `play` | AAB | Google Play | **não** (política do Play proíbe auto-atualização) | só relatos de erro confirmados pelo usuário (notas do OSM) |
+| `github` | APK | pt2vhf.com / GitHub Releases | sim | só a checagem de atualização e os blocos de mapa (estatísticas removidas na 1.0.10) |
+| `play` | AAB | Google Play | **não** (política do Play proíbe auto-atualização) | só os blocos/áreas de mapa (relatos ao OSM removidos na 1.0.10) |
 
 O mesmo `applicationId` é usado nas duas; um aparelho só pode ter uma delas. Quem instalou pelo Play recebe atualizações só pelo Play.
 
@@ -26,13 +26,11 @@ O workflow falha se o manifest do flavor `play` contiver `REQUEST_INSTALL_PACKAG
 - **Anúncios:** não contém anúncios.
 - **Classificação de conteúdo:** categoria "Utilitário/Produtividade"; respostas todas "não" → Livre.
 - **Público-alvo:** 18+.
-- **Segurança dos dados** (a partir da 1.0.8, por causa dos relatos ao OSM):
+- **Segurança dos dados** (revisar ao lançar a 1.0.10, que removeu os relatos ao OSM):
   - "O app coleta ou compartilha dados?" → **Sim**.
-  - **Localização → Localização precisa**: **coletada**, **opcional** (só quando o usuário publica um relato), finalidade **Funcionalidade do app**.
-  - **Localização → Localização aproximada**: **coletada**, **obrigatória**, finalidade **Funcionalidade do app**, **processamento efêmero**. O download dos blocos de ~110 km revela ao servidor (GitHub) em que região o aparelho está. Nenhum identificador é enviado.
-  - **Mensagens/Outro conteúdo gerado pelo usuário** (texto do relato): **coletado**, opcional, mesma finalidade.
-  - **Compartilhamento**: o envio ao OpenStreetMap é feito por ação explícita do usuário, que vê o texto e confirma "Publicar". Isso se enquadra na exceção do Play para transferências iniciadas pelo usuário, então marque "não compartilhado". Se preferir a declaração mais conservadora, marque "compartilhado".
-  - Criptografia em trânsito: **Sim** (HTTPS). Exclusão: relatos locais podem ser excluídos no app; notas publicadas seguem o processo da OSMF.
+  - **Localização → Localização aproximada**: **coletada**, **obrigatória**, finalidade **Funcionalidade do app**, **processamento efêmero**. O download dos blocos de ~110 km (GitHub) ou das áreas de ~11 km (Overpass) revela ao servidor em que região o aparelho está. Nenhum identificador é enviado.
+  - **Localização precisa** e **Mensagens/Outro conteúdo gerado pelo usuário**: desmarcar. Até a 1.0.9 eram declarados por causa dos relatos ao OSM; a 1.0.10 não envia mais posição exata nem texto.
+  - Criptografia em trânsito: **Sim** (HTTPS). Exclusão: dados locais são apagados ao desinstalar ou limpar os dados do app.
   - Confira as definições atuais no próprio formulário antes de enviar. Na dúvida, declare a mais.
 - **Apps governamentais / financeiros / saúde:** não.
 - **Categoria:** Mapas e navegação. E-mail de contato obrigatório.
