@@ -16,7 +16,7 @@
     android:usesCleartextTraffic="false" android:allowBackup="false">
     <activity android:name=".SettingsActivity" android:exported="false"/>
     <activity android:name=".MainActivity" android:exported="false"/>
-    <activity android:name=".SplashActivity" android:exported="true">
+    <activity android:name=".SplashActivity" android:label="Speed Alert" android:exported="true">
       <intent-filter>
         <action android:name="android.intent.action.MAIN"/>
         <category android:name="android.intent.category.LAUNCHER"/>
