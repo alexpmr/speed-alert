@@ -26,7 +26,7 @@ class UpdatePolicyTest {
     val s=opened.copy(monitoring=true)
     assertEquals(UPDATE_IN_BACKGROUND,UpdatePolicy.decide(s))
     assertEquals(ASK_RESTART,UpdatePolicy.decide(s.copy(downloaded=true)))
-    assertEquals(NONE,UpdatePolicy.decide(s.copy(immediateRunning=true)))
+    assertEquals(NONE,UpdatePolicy.decide(s.copy(inProgress=true)))
   }
   @Test fun refusingOnOpeningIsNotFollowedByAnotherPrompt() =
     assertEquals(NONE,UpdatePolicy.decide(opened.copy(opening=false,sincePromptMs=0)))
@@ -39,7 +39,9 @@ class UpdatePolicyTest {
     assertEquals(NONE,UpdatePolicy.decide(done))
     assertEquals(ASK_RESTART,UpdatePolicy.decide(done.copy(stopped=true)))
   }
-  @Test fun interruptedImmediateUpdateIsResumed() =
-    assertEquals(UPDATE_NOW,UpdatePolicy.decide(
-      opened.copy(opening=false,available=false,immediateRunning=true)))
+  @Test fun interruptedUpdateIsResumedOnlyOnTheNextOpening() {
+    val s=opened.copy(available=false,inProgress=true)
+    assertEquals(UPDATE_NOW,UpdatePolicy.decide(s))
+    assertEquals(NONE,UpdatePolicy.decide(s.copy(opening=false)))
+  }
 }

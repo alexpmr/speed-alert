@@ -48,9 +48,9 @@
     "semantic_hash": ""
   },
   ".github/workflows/speed-alert-apk.yml": {
-    "mtime": 1797292036.3406487,
-    "seen": 1797292070.4459054,
-    "ast_hash": "fbf9905fb312a2f1bbc4a7159a0823c5",
+    "mtime": 1797957485.8147817,
+    "seen": 1797957503.4582808,
+    "ast_hash": "18e1e06d6437ff2e92cab740ce1f88f0",
     "semantic_hash": ""
   },
   ".github/workflows/test-release-signing.yml": {
@@ -60,15 +60,15 @@
     "semantic_hash": ""
   },
   "app/build.gradle.kts": {
-    "mtime": 1797292036.3101032,
-    "seen": 1797292070.4459054,
-    "ast_hash": "c965a5b203bb549724efa4e7106e5741",
+    "mtime": 1797957485.8147817,
+    "seen": 1797957503.4582808,
+    "ast_hash": "5f48a4c1ec7e1b176783323aee2d0e50",
     "semantic_hash": ""
   },
   "app/src/github/java/com/pt2vhf/speedalert/StoreUpdates.kt": {
-    "mtime": 1795025887.0013177,
-    "seen": 1796248510.3633385,
-    "ast_hash": "3ba345127b45d64e48cc0fbbf348d546",
+    "mtime": 1797957485.8127816,
+    "seen": 1797957503.4582808,
+    "ast_hash": "8b2b0224954fbb11f9f36a593c7417d2",
     "semantic_hash": ""
   },
   "app/src/github/java/com/pt2vhf/speedalert/UpdateManager.kt": {
@@ -102,9 +102,9 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/pt2vhf/speedalert/MainActivity.kt": {
-    "mtime": 1797291936.6452632,
-    "seen": 1797292070.4459054,
-    "ast_hash": "2ef852cdeb8590f9126ac95971c572a7",
+    "mtime": 1797957485.8137803,
+    "seen": 1797957503.4582808,
+    "ast_hash": "155d4775bee8e58738d6b7082df42574",
     "semantic_hash": ""
   },
   "app/src/main/java/com/pt2vhf/speedalert/MonitorService.kt": {
@@ -132,9 +132,9 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/pt2vhf/speedalert/SettingsActivity.kt": {
-    "mtime": 1797291976.3979092,
-    "seen": 1797292070.4459054,
-    "ast_hash": "2c18ad206fd6b183ff61791a7c8c8c59",
+    "mtime": 1797957485.8137803,
+    "seen": 1797957503.4582808,
+    "ast_hash": "7cf95b7860d3e8c6c343180fb94179c5",
     "semantic_hash": ""
   },
   "app/src/main/java/com/pt2vhf/speedalert/SettingsBackup.kt": {
@@ -168,9 +168,9 @@
     "semantic_hash": ""
   },
   "app/src/play/java/com/pt2vhf/speedalert/StoreUpdates.kt": {
-    "mtime": 1795025887.0133164,
-    "seen": 1796248510.3633385,
-    "ast_hash": "20263fc77503cc3b111a7ff21c3a70a0",
+    "mtime": 1797957485.8117795,
+    "seen": 1797957503.4582808,
+    "ast_hash": "5ddafcf99f1af0e882f582867a80d7e1",
     "semantic_hash": ""
   },
   "app/src/play/java/com/pt2vhf/speedalert/Updates.kt": {
@@ -366,15 +366,15 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797364874.7518754,
-    "seen": 1797364878.6066825,
-    "ast_hash": "abf47500ad313f92765a5bc48970d471",
+    "mtime": 1797957501.6150446,
+    "seen": 1797957503.4582808,
+    "ast_hash": "3607e8bdce20e55e74b2eb9dd5396e97",
     "semantic_hash": ""
   },
   "docs/GOOGLE_PLAY.md": {
-    "mtime": 1796777907.7343795,
-    "seen": 1796777934.6454678,
-    "ast_hash": "48625d0e1832f66e372b1eddbbe539cd",
+    "mtime": 1797957501.6150446,
+    "seen": 1797957503.4582808,
+    "ast_hash": "978866e646a54cb62348a33e8e70e301",
     "semantic_hash": ""
   },
   "docs/PRIVACY_POLICY.md": {
@@ -474,9 +474,9 @@
     "semantic_hash": ""
   },
   "BACKLOG.md": {
-    "mtime": 1797364874.7488678,
-    "seen": 1797364878.6066825,
-    "ast_hash": "5c3675d8e8e840a66315cb55b09a484a",
+    "mtime": 1797957501.614045,
+    "seen": 1797957503.4582808,
+    "ast_hash": "03719dba46e6e19be02556cbe5b4874f",
     "semantic_hash": ""
   },
   "docs/play-store/pedido-producao.md": {
@@ -501,6 +501,18 @@
     "mtime": 1797291879.6000948,
     "seen": 1797292070.4459054,
     "ast_hash": "ae907d6fa3a37fc6207a0d61fefabbf8",
+    "semantic_hash": ""
+  },
+  "app/src/play/java/com/pt2vhf/speedalert/UpdatePolicy.kt": {
+    "mtime": 1797957485.6738253,
+    "seen": 1797957503.4582808,
+    "ast_hash": "aa563692fdd0504e7726c87d1f6ed494",
+    "semantic_hash": ""
+  },
+  "app/src/testPlay/java/com/pt2vhf/speedalert/UpdatePolicyTest.kt": {
+    "mtime": 1797957485.8117795,
+    "seen": 1797957503.4582808,
+    "ast_hash": "8b81d23bbe9cb9cb17400407a45944ed",
     "semantic_hash": ""
   }
 }

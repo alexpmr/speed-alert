@@ -127,7 +127,7 @@ class SettingsActivity : Activity() {
         setOnClickListener { UpdateManager.check(this@SettingsActivity,false) }
       })
     } else {
-      add(root,label("As atualizações são entregues pelo Google Play. GPS, limites e alarmes funcionam totalmente no aparelho.",12f,Color.LTGRAY))
+      add(root,label("As atualizações são entregues pelo Google Play: ao abrir, o app procura uma versão nova e já atualiza, se você aceitar. GPS, limites e alarmes funcionam totalmente no aparelho.",12f,Color.LTGRAY))
     }
     add(root,Button(this).apply {
       text="POLÍTICA DE PRIVACIDADE"

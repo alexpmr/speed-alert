@@ -5,7 +5,7 @@ Itens registrados a partir de relatos de testadores e do mantenedor. Não implem
 
 ## Pendentes
 
-### Bolha flutuante sobre outros apps (1.0.12) (08/12/2026)
+### Bolha flutuante sobre outros apps (1.0.13) (08/12/2026)
 
 - **Ideia:** um pequeno velocímetro com o limite da via por cima do Waze ou do Google Maps.
 - **Pontos a decidir:** permissão de sobrepor outros apps (o usuário libera), posição e tamanho da bolha, toque para
@@ -13,7 +13,7 @@ Itens registrados a partir de relatos de testadores e do mantenedor. Não implem
 - **Critérios de aceite:** a bolha mostra velocidade e limite atualizados, pode ser movida e desligada em
   Configurações, e some quando o monitoramento para.
 
-### Ligar e desligar com o Bluetooth do carro (1.0.12) (08/12/2026)
+### Ligar e desligar com o Bluetooth do carro (1.0.13) (08/12/2026)
 
 - **Ideia:** o monitoramento começa quando o celular conecta a um aparelho Bluetooth escolhido (o som do carro) e para
   quando desconecta.
@@ -22,7 +22,21 @@ Itens registrados a partir de relatos de testadores e do mantenedor. Não implem
 - **Critérios de aceite:** com a opção ligada, conectar ao aparelho escolhido inicia o monitoramento e desconectar
   para; com a opção desligada, nada muda.
 
-## Na versão 1.0.11 (branch `fix/1.0.10`, aguardando lançamento)
+## Na versão 1.0.12 (branch `fix/1.0.10`, aguardando lançamento)
+
+### [Feito] Atualizar ao abrir o app (22/12/2026)
+
+- **Pedido do mantenedor:** atualização automática ao iniciar.
+- **Antes:** desde a 1.0.7, o app oferecia baixar em segundo plano, no máximo uma vez a cada 24 h, e depois pedia
+  para reiniciar.
+- **Agora (versão do Play):** ao abrir, antes de o monitoramento começar, aparece a tela de atualização do próprio
+  Play; aceitando, ele baixa, instala e reabre o app. Uma versão já baixada é instalada na abertura, sem perguntar.
+- **Segurança:** com o monitoramento ligado, nada toma a tela; vale a regra antiga (segundo plano, reinício só parado).
+- **Limites:** o Play exige um toque para aceitar; quem recusa usa o app normalmente e vê o aviso na próxima abertura.
+  Só funciona em instalação feita pelo Play. O APK antigo do site e o iPhone não mudaram.
+- **Falta conferir em aparelho:** só dá para ver o aviso com a 1.0.12 instalada e uma versão maior publicada.
+
+## Na versão 1.0.11 (mesmo branch; a 1.0.12 inclui tudo)
 
 ### [Feito] Nome curto embaixo do ícone: "Speed Alert" (14/12/2026)
 

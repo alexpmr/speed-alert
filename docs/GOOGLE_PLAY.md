@@ -72,7 +72,7 @@ Depois que o **primeiro AAB foi enviado manualmente**:
 
 ## 7. Atualizações para os usuários
 - O Play atualiza automaticamente conforme a configuração de cada aparelho (normalmente em 1–2 dias, no Wi-Fi).
-- O flavor `play` usa a **Play In-App Updates API** (atualização flexível). Ao abrir o app, se houver versão nova, o Play mostra "Atualizar" e baixa em segundo plano, sem parar o monitoramento. O pedido para reiniciar só aparece com o veículo parado (< 5 km/h). Se o usuário recusar, o app pergunta de novo no máximo uma vez a cada 24 h por versão.
+- O flavor `play` usa a **Play In-App Updates API**. Ao abrir o app, antes de o monitoramento começar, se houver versão nova aparece a tela de atualização do Play (imediata), que instala e reabre o app; quem recusa segue usando e vê o aviso na próxima abertura. Com o monitoramento ligado, o Play baixa em segundo plano (flexível, oferecido no máximo uma vez a cada 24 h por versão) e o pedido para reiniciar só aparece com o veículo parado (< 5 km/h). As regras estão em `UpdatePolicy.kt`.
 - Só funciona em instalações feitas pelo Play (teste interno ou fechado servem para testar). Para ver o aviso, publique uma versão com `versionCode` maior.
 - Segurança dos dados: a biblioteca não adiciona permissões, e a comunicação é feita com o app da Play Store. Confira a orientação atual do Google sobre as bibliotecas Play Core antes de enviar o formulário.
 

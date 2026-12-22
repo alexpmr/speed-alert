@@ -57,6 +57,8 @@ class MainActivity:Activity() {
     private var limit=-1.0
     private var excessive=false
     private var blink=true
+    /** True until the first onResume after the app is opened; false after a rotation. */
+    private var opening=false
 
     private val flash=object:Runnable {
         override fun run() {
@@ -241,6 +243,7 @@ class MainActivity:Activity() {
     }
     override fun onCreate(savedInstanceState:Bundle?) {
         super.onCreate(savedInstanceState)
+        opening=savedInstanceState==null
         LegacyData.clean(this)
         val landscape=resources.configuration.orientation==Configuration.ORIENTATION_LANDSCAPE
         val scroll=ScrollView(this).apply {
@@ -440,7 +443,8 @@ class MainActivity:Activity() {
         else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         setMuted(AppConfig.muted(p))
         applyCoordVisibility()
-        StoreUpdates.onResume(this)
+        StoreUpdates.onResume(this,opening)
+        opening=false
     }
     private fun applyCoordVisibility() {
         if(::coordRow.isInitialized)

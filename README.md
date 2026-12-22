@@ -76,3 +76,6 @@ O novo APK com certificado de release também será incompatível com as betas h
 - Abaixo do nome da via não aparece mais a origem dos dados ("OSM OFFLINE • bloco …", "OSM • DF e entorno"). Os avisos de estado (via ambígua, sem limite, aguardando direção) continuam. Mudança só visual, no Android e no iPhone.
 - Android: crédito "Dados de vias: © OpenStreetMap contributors (ODbL 1.0)" em Configurações, como no iPhone.
 - Nome embaixo do ícone passa a ser só "Speed Alert", porque o longo ficava cortado. O nome na loja continua "PT2VHF Speed Alert".
+
+## 1.0.12 — atualização ao abrir
+- Versão Google Play: ao abrir o app, se houver versão nova, aparece a tela de atualização do Play; aceitando, ele instala e reabre o app. Nunca com o monitoramento ligado: nesse caso o download continua em segundo plano e o reinício só é oferecido com o veículo parado.
