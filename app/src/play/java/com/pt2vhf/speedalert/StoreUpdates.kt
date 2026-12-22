@@ -13,50 +13,63 @@ import com.google.android.play.core.install.model.InstallStatus
 import com.google.android.play.core.install.model.UpdateAvailability
 
 /**
- * Google Play in-app updates (flexible): Play downloads the new version in the background
- * while monitoring continues; the app only restarts after the user confirms, and the
- * restart prompt is shown only while the vehicle is stopped.
+ * Google Play in-app updates. When the app is opened, before monitoring starts, Play's own
+ * full-screen update runs (immediate) and reopens the app. With monitoring already running,
+ * Play downloads in the background (flexible) and the restart is offered only while the
+ * vehicle is stopped. The rules are in [UpdatePolicy].
  */
 object StoreUpdates {
   private const val REQUEST=7301
-  private const val PROMPT_INTERVAL_MS=24L*60*60*1000
   private var manager:AppUpdateManager?=null
   private var listener:InstallStateUpdatedListener?=null
   private var restartDialog:AlertDialog?=null
   private var current=WeakReference<Activity>(null)
+  /** The immediate flow installs by itself: no restart prompt on top of it. */
+  private var immediate=false
 
   private fun stopped():Boolean {
     val speed=MonitorService.latest?.speed ?: -1.0
     return speed<5.0   // unknown speed (-1) also counts as stopped
   }
 
-  fun onResume(activity:Activity) {
+  fun onResume(activity:Activity,opening:Boolean) {
     val app=activity.applicationContext
     current=WeakReference(activity)
     val m=manager ?: AppUpdateManagerFactory.create(app).also { manager=it }
     if(listener==null) {
       listener=InstallStateUpdatedListener { state ->
-        if(state.installStatus()==InstallStatus.DOWNLOADED)
+        if(state.installStatus()==InstallStatus.DOWNLOADED && !immediate)
           current.get()?.let { offerRestart(it,m) }
       }.also { m.registerListener(it) }
     }
     m.appUpdateInfo.addOnSuccessListener { info ->
       if(activity.isFinishing || activity.isDestroyed) return@addOnSuccessListener
-      if(info.installStatus()==InstallStatus.DOWNLOADED) {
-        offerRestart(activity,m)
-        return@addOnSuccessListener
-      }
-      if(info.updateAvailability()!=UpdateAvailability.UPDATE_AVAILABLE ||
-         !info.isUpdateTypeAllowed(AppUpdateType.FLEXIBLE)) return@addOnSuccessListener
       val prefs=AppConfig.prefs(app)
       val key="storeUpdatePrompt_"+info.availableVersionCode()
-      val last=prefs.getLong(key,0L)
-      if(System.currentTimeMillis()-last<PROMPT_INTERVAL_MS) return@addOnSuccessListener
-      prefs.edit().putLong(key,System.currentTimeMillis()).apply()
-      try {
-        m.startUpdateFlowForResult(info,activity,
-          AppUpdateOptions.newBuilder(AppUpdateType.FLEXIBLE).build(),REQUEST)
-      } catch(e:Exception) { Log.w("PT2VHF.Update","Play update flow failed",e) }
+      val now=System.currentTimeMillis()
+      val action=UpdatePolicy.decide(UpdatePolicy.State(
+        opening=opening,
+        monitoring=MonitorService.latest!=null,
+        stopped=stopped(),
+        available=info.updateAvailability()==UpdateAvailability.UPDATE_AVAILABLE,
+        downloaded=info.installStatus()==InstallStatus.DOWNLOADED,
+        inProgress=info.updateAvailability()==UpdateAvailability.DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS,
+        immediateAllowed=info.isUpdateTypeAllowed(AppUpdateType.IMMEDIATE),
+        flexibleAllowed=info.isUpdateTypeAllowed(AppUpdateType.FLEXIBLE),
+        sincePromptMs=now-prefs.getLong(key,0L)))
+      when(action) {
+        UpdatePolicy.Action.NONE -> {}
+        UpdatePolicy.Action.INSTALL_DOWNLOADED -> m.completeUpdate()
+        UpdatePolicy.Action.ASK_RESTART -> offerRestart(activity,m)
+        UpdatePolicy.Action.UPDATE_NOW,UpdatePolicy.Action.UPDATE_IN_BACKGROUND -> {
+          prefs.edit().putLong(key,now).apply()
+          immediate=action==UpdatePolicy.Action.UPDATE_NOW
+          try {
+            m.startUpdateFlowForResult(info,activity,AppUpdateOptions.newBuilder(
+              if(immediate) AppUpdateType.IMMEDIATE else AppUpdateType.FLEXIBLE).build(),REQUEST)
+          } catch(e:Exception) { Log.w("PT2VHF.Update","Play update flow failed",e) }
+        }
+      }
     }.addOnFailureListener { Log.d("PT2VHF.Update","Play update check unavailable",it) }
   }
 

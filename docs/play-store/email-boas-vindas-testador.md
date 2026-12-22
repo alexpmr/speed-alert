@@ -16,7 +16,6 @@ Primeiros passos:
 - Ao abrir, toque em Continuar no aviso e permita a localização e as notificações.
 - O botão "Som ligado / Som DESLIGADO" mostra se o alarme está ativo. Em Configurações, "Testar som" toca o alarme por 2 segundos.
 - Para usar junto com o Waze ou o Google Maps, ao tocar em Voltar escolha "Segundo plano".
-- Limite errado? Toque em "Marcar erro" e, com o carro parado, envie o relato em Configurações.
 
 As atualizações chegam sozinhas pela Play Store; você não precisa fazer nada.
 

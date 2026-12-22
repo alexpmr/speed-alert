@@ -57,6 +57,8 @@ class MainActivity:Activity() {
     private var limit=-1.0
     private var excessive=false
     private var blink=true
+    /** True until the first onResume after the app is opened; false after a rotation. */
+    private var opening=false
 
     private val flash=object:Runnable {
         override fun run() {
@@ -194,7 +196,7 @@ class MainActivity:Activity() {
             maxLines=2
             ellipsize=android.text.TextUtils.TruncateAt.END
         }
-        roadSource=label("Base de vias offline",13f,secondary).apply {gravity=Gravity.START}
+        roadSource=label("",13f,secondary).apply {gravity=Gravity.START}
         add(labels,roadText)
         add(labels,roadSource)
         coordRow=LinearLayout(this).apply {gravity=Gravity.CENTER_VERTICAL}
@@ -206,11 +208,6 @@ class MainActivity:Activity() {
             setOnClickListener {copyCoordinates()}
         }
         coordRow.addView(coordText,LinearLayout.LayoutParams(0,-2,1f))
-        coordRow.addView(label("Marcar erro",11f,Color.rgb(94,214,156),true).apply {
-            setPadding(dp(8),dp(6),0,dp(6))
-            contentDescription="Marcar erro de limite neste local"
-            setOnClickListener {markError()}
-        })
         add(labels,coordRow,-2,2)
         row.addView(labels,LinearLayout.LayoutParams(0,-2,1f))
         return row
@@ -223,20 +220,6 @@ class MainActivity:Activity() {
         val clip=getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
         clip.setPrimaryClip(android.content.ClipData.newPlainText("Coordenadas",c))
         if(Build.VERSION.SDK_INT<33)Toast.makeText(this,"Coordenadas copiadas: $c",Toast.LENGTH_SHORT).show()
-    }
-    /**
-     * One tap, safe while driving: saves position, heading, road and what the app showed.
-     * The driver completes and publishes it later, stopped (Configurações → Relatos de erro).
-     */
-    private fun markError() {
-        val r=Reports.mark(this)
-        if(r==null) {
-            Toast.makeText(this,"Sem posição GPS válida para marcar.",Toast.LENGTH_SHORT).show()
-            return
-        }
-        if(kmh in 0.0..5.0) startActivity(Intent(this,ReportsActivity::class.java))
-        else Toast.makeText(this,"Erro marcado. Complete com o veículo parado em Configurações → Relatos de erro.",
-            Toast.LENGTH_LONG).show()
     }
     private fun audioButton():View {
         muteButton=LinearLayout(this).apply {
@@ -260,6 +243,8 @@ class MainActivity:Activity() {
     }
     override fun onCreate(savedInstanceState:Bundle?) {
         super.onCreate(savedInstanceState)
+        opening=savedInstanceState==null
+        LegacyData.clean(this)
         val landscape=resources.configuration.orientation==Configuration.ORIENTATION_LANDSCAPE
         val scroll=ScrollView(this).apply {
             isFillViewport=true
@@ -360,7 +345,7 @@ class MainActivity:Activity() {
         speedText.text=if(v>=0)v.roundToInt().toString() else "—"
         plate.limit=if(max>0)max.roundToInt().toString() else "—"
         roadText.text=street.ifBlank{"Via não identificada"}
-        roadSource.text=source.ifBlank{"Fonte indisponível"}
+        roadSource.text=source
         gpsBars.level=when {
             accuracy<0f -> 0
             accuracy<=10f -> 4
@@ -458,7 +443,8 @@ class MainActivity:Activity() {
         else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         setMuted(AppConfig.muted(p))
         applyCoordVisibility()
-        StoreUpdates.onResume(this)
+        StoreUpdates.onResume(this,opening)
+        opening=false
     }
     private fun applyCoordVisibility() {
         if(::coordRow.isInitialized)

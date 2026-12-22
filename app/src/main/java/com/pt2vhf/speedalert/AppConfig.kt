@@ -17,7 +17,6 @@ object AppConfig {
   fun mode(p: SharedPreferences) = p.getString("soundMode","BIPES") ?: "BIPES"
   fun warnUnknown(p: SharedPreferences) = p.getBoolean("warnUnknown",true)
   fun muted(p: SharedPreferences) = p.getBoolean("muted",false)
-  fun shareStats(p: SharedPreferences) = p.getBoolean("shareStats",true)
   fun autoUpdates(p: SharedPreferences) = p.getBoolean("autoUpdates",true)
   fun showCoords(p: SharedPreferences) = p.getBoolean("showCoords",true)
   fun tilesWifiOnly(p: SharedPreferences) = p.getBoolean("tilesWifiOnly",false)

@@ -6,6 +6,16 @@ struct RoadMatch {
     var speed: Double?
     var name: String = "Via não identificada"
     var source: String = "LIMITE NÃO CADASTRADO"
+
+    /// Found road: limit and name only. Since 1.0.11 the screen shows no data source (OSM, region);
+    /// purely visual, matching is unchanged. Same rule as Android RoadText.kt.
+    static func found(speed: Double?, name: String) -> RoadMatch {
+        RoadMatch(speed: speed, name: name.isEmpty ? "Via não identificada" : name, source: "")
+    }
+    static func withManual(_ manual: Bool, _ source: String) -> String {
+        if !manual { return source }
+        return source.isEmpty ? "MANUAL" : "MANUAL • " + source
+    }
 }
 
 /// Offline map matching (port of Android Roads.kt) over every v3 database present:
@@ -128,7 +138,6 @@ final class OfflineRoads {
             $0.score - best.score < 7 && $0.wayID != best.wayID &&
             ($0.speed != best.speed || (!$0.name.isEmpty && !best.name.isEmpty && $0.name != best.name))
         }) { return RoadMatch(source: "VIA AMBÍGUA") }
-        return RoadMatch(speed: best.speed, name: best.name.isEmpty ? "Via não identificada" : best.name,
-                         source: "OSM • " + best.label)
+        return RoadMatch.found(speed: best.speed, name: best.name)
     }
 }

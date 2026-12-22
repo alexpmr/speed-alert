@@ -16,7 +16,6 @@ O PT2VHF Speed Alert mostra sua velocidade pelo GPS e avisa, com som e cor, quan
 • Funciona com a tela bloqueada ou com Waze e Google Maps na frente.
 • Limite manual opcional e tolerância ajustável.
 • Funciona em qualquer lugar do mundo: o app baixa só a região onde você está e apaga o que não usa mais. No Centro-Oeste, Sudeste e Sul do Brasil, você pode baixar a região inteira antes de viajar.
-• Encontrou um limite errado? Marque o local com um toque e, depois, com o carro parado, envie o relato. Ele é publicado como nota no OpenStreetMap só com a sua confirmação.
 • Sem anúncios e sem cadastro.
 
 Os limites de velocidade vêm do OpenStreetMap e podem estar incompletos ou desatualizados. A sinalização oficial sempre prevalece. Dirija com atenção e não mexa no celular enquanto dirige.

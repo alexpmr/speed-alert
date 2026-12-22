@@ -8,15 +8,13 @@ import android.graphics.Color
 /** Required explicit opt-in every time the app is opened. */
 object StartupDisclaimer {
   private const val PRIVACY_SITE =
-    "Nas configurações, a verificação de atualizações e as estatísticas de instalações "+
-    "ficam ativadas por padrão. Ao selecionar CONTINUAR, você concorda que "+
-    "as consultas enviem um UUID aleatório persistente e a versão instalada; "+
-    "não enviamos GPS, velocidade ou trajetos. O país poderá ser estimado "+
-    "pelo servidor. As duas opções podem ser desativadas em Configurações.\n\n"
+    "A verificação de atualizações fica ativada por padrão e consulta o site pt2vhf.com; "+
+    "não enviamos GPS, velocidade, trajetos nem identificadores. "+
+    "A opção pode ser desativada em Configurações.\n\n"
   private const val PRIVACY_PLAY =
     "Localização, velocidade e trajetos são processados somente no aparelho. "+
     "Para baixar o mapa, só é enviada a área aproximada (nome do bloco ou limites de uma área "+
-    "de ~11 km), nunca a posição exata. Relatos de erro só vão ao OpenStreetMap se você publicar.\n\n"
+    "de ~11 km), nunca a posição exata.\n\n"
   fun show(activity: Activity, onContinue: () -> Unit) {
     val message = (
       "O PT2VHF Speed Alert é uma ferramenta auxiliar e experimental.\n\n"+
