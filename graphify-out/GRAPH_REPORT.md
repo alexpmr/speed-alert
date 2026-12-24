@@ -1,17 +1,17 @@
-# Graph Report - PT2VHF Speed Alert  (2026-12-02)
+# Graph Report - wt-play  (2026-12-24)
 
 ## Corpus Check
-- 71 files · ~25,695 words
+- 73 files · ~26,920 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 17 file(s) not represented in the graph (top: .xml 8, (none) 4, .lock 1)
+- Unclassified: 18 file(s) not represented in the graph (top: .xml 8, (none) 5, .lock 1)
 
 ## Summary
-- 941 nodes · 1531 edges · 44 communities (29 shown, 15 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 39 edges (avg confidence: 0.83)
+- 970 nodes · 1574 edges · 55 communities (38 shown, 17 thin omitted)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 41 edges (avg confidence: 0.83)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `dc8a55ce`
+- Built from commit: `39526a2f`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -31,7 +31,7 @@
 - UpdateManager
 - Reports
 - steps
-- steps
+- AlarmAudio.kt
 - steps
 - steps
 - OnlineTiles.kt
@@ -54,55 +54,66 @@
 - github/java/com/pt2vhf/speedalert/StoreUpdates.kt
 - Assinatura permanente — PT2VHF Speed Alert 1.0
 - CLAUDE.md
+- UpdateScheduler.kt
+- .limits
+- bundle
+- Backlog — PT2VHF Speed Alert
+- play-bundle.yml
+- steps
+- track
+- upload
+- Foundation
+- env
+- PeriodicUpdatesWorker
 
 ## God Nodes (most connected - your core abstractions)
 1. `MainActivity` - 35 edges
 2. `SpeedModel` - 31 edges
 3. `SpeedDashboard` - 23 edges
 4. `OnlineTiles` - 22 edges
-5. `AppConfig` - 19 edges
-6. `MonitorService` - 19 edges
-7. `SpeedPreferences` - 19 edges
-8. `Reports` - 16 edges
+5. `SpeedPreferences` - 19 edges
+6. `AppConfig` - 19 edges
+7. `MonitorService` - 19 edges
+8. `with` - 16 edges
 9. `SettingsActivity` - 16 edges
-10. `AlarmStyle` - 16 edges
+10. `Reports` - 16 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `SpeedModel` --calls--> `AlarmEngine`  [INFERRED]
-  ios/SpeedAlertIOS/Sources/SpeedModel.swift → ios/SpeedAlertIOS/Sources/AlarmEngine.swift
+- `.body` --calls--> `SpeedDashboard`  [INFERRED]
+  ios/SpeedAlertIOS/Sources/SpeedAlertApp.swift → ios/SpeedAlertIOS/Sources/SpeedDashboard.swift
 - `SpeedModel` --calls--> `OfflineRoads`  [INFERRED]
   ios/SpeedAlertIOS/Sources/SpeedModel.swift → ios/SpeedAlertIOS/Sources/OfflineRoads.swift
 - `PT2VHFSpeedAlertApp` --calls--> `SpeedModel`  [INFERRED]
   ios/SpeedAlertIOS/Sources/SpeedAlertApp.swift → ios/SpeedAlertIOS/Sources/SpeedModel.swift
-- `.body` --calls--> `SpeedDashboard`  [INFERRED]
-  ios/SpeedAlertIOS/Sources/SpeedAlertApp.swift → ios/SpeedAlertIOS/Sources/SpeedDashboard.swift
+- `SpeedModel` --calls--> `AlarmEngine`  [INFERRED]
+  ios/SpeedAlertIOS/Sources/SpeedModel.swift → ios/SpeedAlertIOS/Sources/AlarmEngine.swift
 - `SpeedModel` --calls--> `SpeedPreferences`  [INFERRED]
   ios/SpeedAlertIOS/Sources/SpeedModel.swift → ios/SpeedAlertIOS/Sources/SpeedPreferences.swift
 
 ## Import Cycles
 - None detected.
 
-## Communities (44 total, 15 thin omitted)
+## Communities (55 total, 17 thin omitted)
 
 ### Community 0 - "MainActivity"
-Cohesion: 0.06
-Nodes (7): pcm(), Segment, segments(), MainActivity, GpsBarsView, Pt2vhfLogoView, SpeedSignView
+Cohesion: 0.09
+Nodes (4): MainActivity, GpsBarsView, Pt2vhfLogoView, SpeedSignView
 
 ### Community 1 - ".onCreate"
-Cohesion: 0.07
-Nodes (9): EdgeToEdge, SettingsActivity, OnItemSelectedListener, OnSeekBarChangeListener, SplashActivity, StartupDisclaimer, runs-on, timeout-minutes (+1 more)
+Cohesion: 0.12
+Nodes (6): SettingsActivity, OnItemSelectedListener, OnSeekBarChangeListener, runs-on, timeout-minutes, android
 
 ### Community 2 - "OfflineRoads"
-Cohesion: 0.07
-Nodes (11): Foundation, OfflineRoads, Candidate, Source, RoadMatch, OsmTags, OnlineTilesTests, OsmTagsTests (+3 more)
+Cohesion: 0.11
+Nodes (8): CoreLocation, OfflineRoads, Candidate, Source, RoadMatch, OnlineTilesTests, PT2VHFSpeedAlert, XCTest
 
 ### Community 3 - "build_osm_v3.py"
 Cohesion: 0.06
-Nodes (14): name, on, workflow_dispatch, permissions, contents, prepare_offline.sh script, Collector, limit() (+6 more)
+Nodes (15): name, on, workflow_dispatch, permissions, contents, call(), main(), Collector (+7 more)
 
 ### Community 4 - "with"
-Cohesion: 0.04
-Nodes (48): env, runs-on, steps, timeout-minutes, concurrency, cancel-in-progress, group, ANDROID_KEY_ALIAS (+40 more)
+Cohesion: 0.13
+Nodes (15): with, access_token_lifetime, access_token_scopes, create_credentials_file, distribution, gradle-version, if-no-files-found, java-version (+7 more)
 
 ### Community 5 - "osm-database.yml"
 Cohesion: 0.05
@@ -122,31 +133,31 @@ Nodes (36): concurrency, cancel-in-progress, group, ANDROID_KEY_ALIAS, ANDROID_K
 
 ### Community 9 - "Política de Privacidade — PT2VHF Speed Alert (Android e iPhone)"
 Cohesion: 0.05
-Nodes (34): 1. Chave de upload (uma vez, no seu Windows), 2. Gerar o AAB, 3. Play Console — configuração do app, 4. Ficha da loja, 5. Testes, 6. Upload automático (opcional), 7. Atualizações para os usuários, 8. Cada nova versão (+26 more)
+Nodes (34): 1. Chave de upload, 2. Gerar o AAB, 3. Play Console — configuração do app, 4. Ficha da loja, 5. Testes, 6. Envio automático às trilhas de teste, 7. Atualizações para os usuários, 8. Cada nova versão (+26 more)
 
 ### Community 10 - "SpeedDashboard"
 Cohesion: 0.08
-Nodes (25): Combine, CoreLocation, GpsBars, .body, Look, RadioMark, .body, SpeedDashboard (+17 more)
+Nodes (23): Combine, GpsBars, .body, Look, RadioMark, .body, SpeedDashboard, .allowed (+15 more)
 
 ### Community 11 - "OnlineTiles"
-Cohesion: 0.14
+Cohesion: 0.15
 Nodes (7): OnlineTiles, .directory, Failure, .errorDescription, Point, Response, Way
 
 ### Community 12 - "UpdateManager"
-Cohesion: 0.11
-Nodes (5): UpdateManager, Package, V, PeriodicUpdatesWorker, UpdateScheduler
+Cohesion: 0.23
+Nodes (3): UpdateManager, Package, V
 
 ### Community 13 - "Reports"
 Cohesion: 0.19
 Nodes (3): Reports, Report, ReportsActivity
 
 ### Community 15 - "steps"
-Cohesion: 0.09
-Nodes (22): runs-on, steps, timeout-minutes, jobs, ios, name, on, push (+14 more)
+Cohesion: 0.04
+Nodes (44): runs-on, steps, timeout-minutes, jobs, ios, name, on, push (+36 more)
 
-### Community 16 - "steps"
-Cohesion: 0.09
-Nodes (21): ASC_ISSUER_ID, ASC_KEY_ID, ASC_KEY_P8_BASE64, IOS_TEAM_ID, jobs, testflight, name, on (+13 more)
+### Community 16 - "AlarmAudio.kt"
+Cohesion: 0.07
+Nodes (6): pcm(), Segment, segments(), EdgeToEdge, SplashActivity, StartupDisclaimer
 
 ### Community 17 - "steps"
 Cohesion: 0.09
@@ -164,13 +175,13 @@ Nodes (14): around(), build(), clear(), dir(), ensure(), evict(), files(), key()
 Cohesion: 0.16
 Nodes (3): Roads, Db, Result
 
-### Community 22 - "AlarmStyle"
-Cohesion: 0.12
-Nodes (10): AVFoundation, AlarmStyle, beeps, continuous, doubleBeep, gentle, .id, .label (+2 more)
+### Community 21 - "SpeedModel"
+Cohesion: 0.11
+Nodes (3): .body, .muteButton, SpeedModel
 
-### Community 24 - "SettingsScreen"
+### Community 22 - "AlarmStyle"
 Cohesion: 0.14
-Nodes (5): SettingsScreen, .body, .version, PT2VHFSpeedAlertApp, .body
+Nodes (9): AlarmStyle, beeps, continuous, doubleBeep, gentle, .id, .label, siren (+1 more)
 
 ### Community 25 - "SpeedPreferences"
 Cohesion: 0.24
@@ -183,6 +194,10 @@ Nodes (12): steps, name, run, uses, with, distribution, gradle-version, if-no-fi
 ### Community 28 - "TileStore.kt"
 Cohesion: 0.24
 Nodes (4): dir(), indexFile(), manifestFile(), set
+
+### Community 29 - "AlarmEngine"
+Cohesion: 0.18
+Nodes (3): AlarmEngine, PT2VHFSpeedAlertApp, .body
 
 ### Community 30 - "disabled"
 Cohesion: 0.20
@@ -200,25 +215,57 @@ Nodes (5): Build no Mac (opcional), Limitações, PT2VHF Speed Alert iOS 1.0.9, 
 Cohesion: 0.40
 Nodes (4): Descrição completa (máx. 4000), Descrição curta (máx. 80), Ficha da loja (pt-BR) — PT2VHF Speed Alert 1.0.9, Nome (máx. 30)
 
+### Community 46 - "bundle"
+Cohesion: 0.18
+Nodes (11): env, outputs, runs-on, timeout-minutes, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD, ANDROID_KEYSTORE_PASSWORD, UPLOAD_CERT_SHA256 (+3 more)
+
+### Community 47 - "Backlog — PT2VHF Speed Alert"
+Cohesion: 0.25
+Nodes (7): Backlog — PT2VHF Speed Alert, Concluídos, [Não será tratado] Limite errado na Av. das Nações, em frente à PGR (Brasília) — 80 km/h no app, 60 km/h na via (24/11/2026), [Não será tratado] Via não reconhecida no Setor Bancário Sul, pista em frente à matriz da Caixa (Brasília) (24/11/2026), Não serão tratados, Pendentes, Tirar do app a opção de relatar erro de mapa ou de limite (08/12/2026)
+
+### Community 48 - "play-bundle.yml"
+Cohesion: 0.25
+Nodes (7): concurrency, cancel-in-progress, group, jobs, name, permissions, contents
+
+### Community 49 - "steps"
+Cohesion: 0.36
+Nodes (8): steps, id, if, name, run, shell, uses, steps
+
+### Community 50 - "track"
+Cohesion: 0.25
+Nodes (8): track, on, workflow_dispatch, default, description, options, type, inputs
+
+### Community 51 - "upload"
+Cohesion: 0.25
+Nodes (8): upload, id-token, if, name, needs, permissions, runs-on, timeout-minutes
+
+### Community 52 - "Foundation"
+Cohesion: 0.29
+Nodes (3): AVFoundation, Foundation, SQLite3
+
+### Community 53 - "env"
+Cohesion: 0.33
+Nodes (6): ANDROID_KEYSTORE_BASE64, CODE, PLAY_TOKEN, TRACK, VERSION, env
+
 ## Knowledge Gaps
-- **26 isolated node(s):** `AVFoundation`, `beeps`, `doubleBeep`, `tripleBeep`, `siren` (+21 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 381 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **15 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **26 isolated node(s):** `.body`, `.body`, `.allowed`, `.gpsBars`, `.near` (+21 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 392 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **17 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `SpeedDashboard` connect `SpeedDashboard` to `SettingsScreen`, `.onCreate`, `SpeedModel`?**
-  _High betweenness centrality (0.152) - this node is a cross-community bridge._
+- **Why does `SpeedDashboard` connect `SpeedDashboard` to `AlarmAudio.kt`, `SpeedModel`, `AlarmEngine`?**
+  _High betweenness centrality (0.147) - this node is a cross-community bridge._
 - **Are the 5 inferred relationships involving `SpeedModel` (e.g. with `PT2VHFSpeedAlertApp` and `.speedTile()`) actually correct?**
   _`SpeedModel` has 5 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `AVFoundation`, `beeps`, `doubleBeep` to the rest of the system?**
+- **What connects `.body`, `.body`, `.allowed` to the rest of the system?**
   _26 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `MainActivity` be split into smaller, more focused modules?**
-  _Cohesion score 0.06308610400682012 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.08686868686868687 - nodes in this community are weakly interconnected._
 - **Why does `android` connect `.onCreate` to `steps`, `with`?**
-  _High betweenness centrality (0.148) - this node is a cross-community bridge._
+  _High betweenness centrality (0.141) - this node is a cross-community bridge._
+- **Are the 3 inferred relationships involving `SpeedPreferences` (e.g. with `SpeedModel` and `.init()`) actually correct?**
+  _`SpeedPreferences` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **Should `.onCreate` be split into smaller, more focused modules?**
-  _Cohesion score 0.06918238993710692 - nodes in this community are weakly interconnected._
-- **Why does `SpeedModel` connect `SpeedModel` to `OfflineRoads`, `SpeedDashboard`, `OnlineTiles`, `SettingsScreen`, `SpeedPreferences`, `AlarmEngine`?**
-  _High betweenness centrality (0.145) - this node is a cross-community bridge._
+  _Cohesion score 0.12063492063492064 - nodes in this community are weakly interconnected._

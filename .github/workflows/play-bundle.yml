@@ -1,37 +1,42 @@
 name: Build Google Play bundle (AAB)
-# Builds the "play" flavor (no OTA, no REQUEST_INSTALL_PACKAGES) as a signed AAB.
-# The signing key here is the Play UPLOAD key; Google re-signs with the app key (Play App Signing).
-# The very first AAB must be uploaded by hand in Play Console. From then on, if the
-# PLAY_SERVICE_ACCOUNT_JSON secret exists, this workflow can upload straight to a test track.
+# Gera o AAB do flavor "play" assinado com a chave de UPLOAD (o Google assina o app instalado)
+# e, a partir da main, envia à trilha escolhida sem ninguém subir arquivo. Ver docs/GOOGLE_PLAY.md.
 on:
   workflow_dispatch:
     inputs:
       track:
-        description: "Play track for automatic upload (needs PLAY_SERVICE_ACCOUNT_JSON)"
+        description: Enviar ao Play (internal = teste interno, alpha = teste fechado, nenhuma = só gerar o AAB)
         type: choice
-        options: [none, internal, alpha]
-        default: none
-      status:
-        description: "Release status (use draft while the app was never reviewed)"
-        type: choice
-        options: [draft, completed]
-        default: draft
+        options: [internal, alpha, nenhuma]
+        default: internal
+
 permissions:
   contents: read
+
 concurrency:
   group: speed-alert-play-bundle
   cancel-in-progress: false
+
 jobs:
   bundle:
-    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.name.outputs.version }}
+      code: ${{ steps.name.outputs.code }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
       ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
       ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
       ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-      PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+      # Certificado (público) da chave de upload cadastrada no Play para este app.
+      # Não é a chave do SDR Tool: com outra chave o Play recusa o envio.
+      UPLOAD_CERT_SHA256: E3:C0:EE:D8:96:17:68:B4:3E:F7:B4:64:CB:65:76:1E:B1:45:9D:C7:98:74:C9:24:A1:F6:EF:4D:44:5F:BA:F5
     steps:
+      - name: Só a main envia ao Play
+        if: inputs.track != 'nenhuma' && github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::O envio ao Play só funciona na main. Em outro branch, rode com track = nenhuma."
+          exit 1
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with:
@@ -43,31 +48,40 @@ jobs:
       - uses: android-actions/setup-android@v4
       - name: Install Android SDK 36
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
-      - name: Require the permanent upload key
+      - name: Restaurar a chave de upload
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         shell: bash
         run: |
           set -euo pipefail
           for key in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
             if [ -z "$(printenv "$key")" ]; then
-              echo "::error::Missing $key. Run scripts/setup_release_signing.ps1 first (see docs/GOOGLE_PLAY.md)."
+              echo "::error::Falta o segredo $key (docs/GOOGLE_PLAY.md)."
               exit 2
             fi
           done
-          export PT2VHF_SIGNING_STORE_FILE="$RUNNER_TEMP/speed-alert-release.jks"
-          printf '%s' "$ANDROID_KEYSTORE_BASE64" | LC_ALL=C tr -cd 'A-Za-z0-9+/=' | base64 -d > "$PT2VHF_SIGNING_STORE_FILE"
-          chmod 600 "$PT2VHF_SIGNING_STORE_FILE"
-          keytool -list -keystore "$PT2VHF_SIGNING_STORE_FILE" \
-            -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" > /dev/null
-          echo "PT2VHF_SIGNING_STORE_FILE=$PT2VHF_SIGNING_STORE_FILE" >> "$GITHUB_ENV"
-      - name: Build, lint and sign the Play bundle
-        run: gradle :app:bundlePlayRelease :app:lintPlayRelease --no-daemon --stacktrace
-      - name: Verify bundle contents and policy-sensitive permissions
+          store="$RUNNER_TEMP/speed-alert-upload.jks"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | LC_ALL=C tr -cd 'A-Za-z0-9+/=' | base64 -d > "$store"
+          chmod 600 "$store"
+          if ! keytool -list -keystore "$store" -storepass:env ANDROID_KEYSTORE_PASSWORD -alias "$ANDROID_KEY_ALIAS" > /dev/null; then
+            echo "::error::A senha ou o alias não abrem a chave gravada nos segredos."
+            exit 2
+          fi
+          echo "PT2VHF_SIGNING_STORE_FILE=$store" >> "$GITHUB_ENV"
+      - name: Testar, compilar e assinar
+        run: gradle :app:testPlayDebugUnitTest :app:bundlePlayRelease :app:lintPlayRelease --no-daemon --stacktrace
+      - name: Conferir e nomear
+        id: name
         shell: bash
         run: |
           set -euo pipefail
           aab=app/build/outputs/bundle/playRelease/app-play-release.aab
           test -s "$aab"
-          jarsigner -verify "$aab" | tail -1
+          jarsigner -verify "$aab" | grep -q 'jar verified'
+          keytool -J-Duser.language=en -printcert -jarfile "$aab" > "$RUNNER_TEMP/cert.txt"
+          if ! grep -qF "SHA256: $UPLOAD_CERT_SHA256" "$RUNNER_TEMP/cert.txt"; then
+            echo "::error::O AAB não foi assinado com a chave de upload deste app; o Play recusaria."; exit 3
+          fi
           # Map data is downloaded by the app as tiles (TileStore); the bundle must not carry databases.
           if unzip -l "$aab" | grep -E '\.sqlite$'; then
             echo "::error::Unexpected offline database inside the Play bundle"; exit 5
@@ -77,21 +91,57 @@ jobs:
             echo "::error::Play flavor must not request the install-packages permission"; exit 4
           fi
           grep 'targetSdkVersion="36"' "$manifest"
+          version=$(sed -n 's/.*android:versionName="\([^"]*\)".*/\1/p' "$manifest")
+          code=$(sed -n 's/.*android:versionCode="\([0-9]*\)".*/\1/p' "$manifest")
+          test -n "$version" && test -n "$code"
           mkdir -p dist
           cp "$aab" dist/PT2VHF-Speed-Alert-play.aab
-          (cd dist && sha256sum *.aab > SHA256SUMS.txt)
+          (cd dist && sha256sum ./*.aab > SHA256SUMS.txt)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "AAB $version ($code) assinado e conferido." | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: PT2VHF-Speed-Alert-Google-Play-AAB
           path: dist/
           if-no-files-found: error
           retention-days: 30
-      - name: Upload to Google Play test track
-        if: ${{ inputs.track != 'none' && env.PLAY_SERVICE_ACCOUNT_JSON != '' }}
-        uses: r0adkll/upload-google-play@v1
+
+  upload:
+    name: Enviar ao Google Play
+    # O acesso é temporário, por OIDC: não existe chave da conta de serviço.
+    # O Google Cloud também recusa outro repositório e qualquer branch que não seja a main.
+    if: inputs.track != 'nenhuma' && github.ref == 'refs/heads/main'
+    needs: bundle
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
         with:
-          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
-          packageName: com.pt2vhf.speedalert
-          releaseFiles: dist/PT2VHF-Speed-Alert-play.aab
-          track: ${{ inputs.track }}
-          status: ${{ inputs.status }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: PT2VHF-Speed-Alert-Google-Play-AAB
+          path: dist
+      - id: auth
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          workload_identity_provider: projects/974895122799/locations/global/workloadIdentityPools/github/providers/speed-alert
+          service_account: play-publisher@sdr-tool-play.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_lifetime: 900s
+          access_token_scopes: https://www.googleapis.com/auth/androidpublisher
+          create_credentials_file: false
+      - name: Lançar na trilha de teste
+        env:
+          PLAY_TOKEN: ${{ steps.auth.outputs.access_token }}
+          VERSION: ${{ needs.bundle.outputs.version }}
+          CODE: ${{ needs.bundle.outputs.code }}
+          TRACK: ${{ inputs.track }}
+        run: |
+          set -euo pipefail
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+          python3 scripts/play_upload.py dist/PT2VHF-Speed-Alert-play.aab "$CODE" "$VERSION" "$TRACK" docs/play-store/novidades-pt-BR.txt
