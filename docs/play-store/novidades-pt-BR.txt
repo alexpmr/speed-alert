@@ -1,0 +1,2 @@
+• Atualização ao abrir: quando houver versão nova no Google Play, o app mostra a tela de atualização assim que é aberto. Basta aceitar.
+• Com o monitoramento ligado, nada interrompe a tela: a atualização é baixada em segundo plano.

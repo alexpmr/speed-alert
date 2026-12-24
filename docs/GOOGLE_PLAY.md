@@ -8,16 +8,17 @@
 
 O mesmo `applicationId` é usado nas duas; um aparelho só pode ter uma delas. Quem instalou pelo Play recebe atualizações só pelo Play.
 
-## 1. Chave de upload (uma vez, no seu Windows)
-```
-powershell -ExecutionPolicy Bypass -File scripts/setup_release_signing.ps1
-```
-Gera `Documents\PT2VHF\SpeedAlert-Signing\speed-alert-release.jks` e grava os 4 secrets no GitHub. No Play essa chave é a **chave de upload**; o Google guarda a chave de assinatura do app (Play App Signing). Faça backup offline do `.jks` e da senha.
+## 1. Chave de upload
+Os quatro segredos `ANDROID_*` deste repositório já guardam a chave de upload cadastrada no Play (`CN=PT2VHF Speed Alert Play Upload`, SHA-256 `E3:C0:EE:D8:…:44:5F:BA:F5`). O Google guarda a chave de assinatura do app (Play App Signing).
+
+- **Não troque esses segredos pela chave de outro app** (a do SDR Tool, por exemplo): o Play recusa um AAB assinado com outra chave. O workflow confere o certificado antes de enviar.
+- O arquivo original é o `speed-alert-play-upload-2026-11-17.p12`. Guarde uma cópia dele e da senha fora do computador, nunca no repositório.
+- Se a chave for perdida, peça a redefinição em Play Console → Integridade do app → Assinatura de apps.
 
 ## 2. Gerar o AAB
-GitHub → Actions → **Build Google Play bundle (AAB)** → Run workflow (track `none`). Baixe o artefato `PT2VHF-Speed-Alert-Google-Play-AAB`.
+GitHub → Actions → **Build Google Play bundle (AAB)** → Run workflow. Com track `nenhuma`, só gera o artefato `PT2VHF-Speed-Alert-Google-Play-AAB`; com `internal` ou `alpha`, também envia (seção 6).
 
-O workflow falha se o manifest do flavor `play` contiver `REQUEST_INSTALL_PACKAGES` ou `INTERNET`, ou se o targetSdk não for 36.
+O workflow roda os testes e o lint, assina e falha se o certificado não for o da chave de upload, se o manifest do flavor `play` contiver `REQUEST_INSTALL_PACKAGES`, se o AAB carregar uma base `.sqlite` ou se o targetSdk não for 36.
 
 ## 3. Play Console — configuração do app
 - **Criar app:** nome "PT2VHF Speed Alert", idioma pt-BR, App, Gratuito.
@@ -56,12 +57,16 @@ O workflow falha se o manifest do flavor `play` contiver `REQUEST_INSTALL_PACKAG
 
 Contas de organização (CNPJ/D-U-N-S) não têm a regra dos 12 testadores.
 
-## 6. Upload automático (opcional)
-Depois que o **primeiro AAB foi enviado manualmente**:
-1. Google Cloud: crie uma conta de serviço e uma chave JSON.
-2. Play Console → Usuários e permissões → convide o e-mail da conta de serviço com permissão de lançar em trilhas de teste.
-3. Grave o JSON no secret `PLAY_SERVICE_ACCOUNT_JSON`.
-4. Rode o workflow com track `internal` ou `alpha`. Use status `draft` enquanto o app nunca tiver passado por revisão.
+## 6. Envio automático às trilhas de teste
+1. Aumente `versionCode` e `versionName`, escreva as novidades em `docs/play-store/novidades-pt-BR.txt` (até 500 caracteres) e mescle na `main`.
+2. Actions → **Build Google Play bundle (AAB)** → Run workflow, no branch `main`, com track `internal` (teste interno) ou `alpha` (teste fechado).
+
+Como o acesso funciona:
+- O GitHub recebe um acesso temporário do Google por OIDC. **Não existe chave JSON** para guardar.
+- Conta de serviço: `play-publisher@sdr-tool-play.iam.gserviceaccount.com`, a mesma do SDR Tool, no projeto `sdr-tool-play` do Google Cloud.
+- Pool `github`, provedor `speed-alert`: só aceita o repositório `alexpmr/speed-alert` na branch `main`.
+- No Play Console, a conta lança só em trilhas de teste neste app. Produção continua manual.
+- Se o Play já tem aquele `versionCode`, o arquivo não é reenviado; só a trilha muda.
 
 ## Base offline por blocos (1.0.8)
 - O mapa de limites e radares é dividido em blocos de 1° × 1° (cerca de 110 km) cobrindo Centro-Oeste, Sul e Sudeste.
